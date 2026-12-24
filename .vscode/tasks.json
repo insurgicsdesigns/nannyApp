@@ -1,0 +1,38 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run app (localhost:8080)",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"server.js"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Demand & Supply CRM (localhost:5175)",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev",
+				"--",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"5175",
+				"--strictPort"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/Demand & Supply",
+				"env": {
+					"BROWSER": "none"
+				}
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

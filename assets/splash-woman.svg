@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <g>
+    <!-- woman -->
+    <circle cx="128" cy="64" r="30" fill="#A96F4C"/>
+    <path d="M128 28c-22 0-38 15-40 36-1 8 1 16 3 21 2-18 6-27 12-32 9 10 40 12 50 3 6 7 9 18 10 29 2-6 4-13 3-21-2-21-16-36-38-36z" fill="#1F1517"/>
+    <circle cx="118" cy="64" r="2.6" fill="#2A1A12"/>
+    <circle cx="138" cy="64" r="2.6" fill="#2A1A12"/>
+    <path d="M121 76c3 4 11 4 14 0" stroke="#5E3220" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <!-- yellow top -->
+    <path d="M78 190c2-52 20-86 50-86s48 34 50 86l-2 60H80z" fill="#E9C33C"/>
+    <!-- blue apron -->
+    <path d="M100 126h56v120c0 8-6 14-14 14h-28c-8 0-14-6-14-14z" fill="#2563C4"/>
+    <path d="M104 108l8-14h32l8 14z" fill="#2E72DF"/>
+    <text x="128" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">momkidcare</text>
+    <!-- arm to stroller -->
+    <path d="M152 150c20 6 38 16 48 32l-10 10c-12-14-28-24-44-28z" fill="#E9C33C"/>
+    <!-- stroller -->
+    <g>
+      <path d="M186 172c0-26 22-44 50-44 18 0 30 8 36 22l-6 34h-74z" fill="#2E8E9C"/>
+      <path d="M186 172c14-8 64-10 86-10l-6 22h-74z" fill="#246F7B"/>
+      <rect x="182" y="182" width="88" height="34" rx="16" fill="#38424D"/>
+      <circle cx="238" cy="178" r="13" fill="#D8A074"/>
+      <path d="M232 174c2-2 4-3 6-3s4 1 6 3" stroke="#4A2E1D" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M233 182c3 2 7 2 10 0" stroke="#4A2E1D" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M226 190h26l-4 10h-18z" fill="#C2584E"/>
+      <path d="M196 216l-8 46" stroke="#38424D" stroke-width="7" stroke-linecap="round"/>
+      <path d="M258 216l10 46" stroke="#38424D" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="186" cy="272" r="16" fill="#2A323C"/>
+      <circle cx="186" cy="272" r="6" fill="#8D99A6"/>
+      <circle cx="272" cy="272" r="16" fill="#2A323C"/>
+      <circle cx="272" cy="272" r="6" fill="#8D99A6"/>
+    </g>
+    <!-- legs -->
+    <path d="M100 260l-4 46h14l4-44z" fill="#8A5F43"/>
+    <path d="M140 260l4 46h-14l-4-44z" fill="#8A5F43"/>
+  </g>
+</svg>

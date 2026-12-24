@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs><clipPath id="kc"><rect width="160" height="160" rx="14"/></clipPath></defs>
+  <g clip-path="url(#kc)">
+    <rect width="160" height="160" fill="#F3EFEA"/>
+    <circle cx="140" cy="30" r="46" fill="#ECE6DE"/>
+    <path d="M28 160c2-44 22-70 52-70s50 26 52 70z" fill="#FDFDFC"/>
+    <path d="M44 160c2-34 16-54 36-54s34 20 36 54z" fill="#D9822B"/>
+    <path d="M70 112h20l-3 48h-14z" fill="#E08E38"/>
+    <circle cx="80" cy="62" r="26" fill="#B07450"/>
+    <path d="M80 30c-20 0-34 14-35 32-1 8 1 15 3 20 1-16 5-25 10-30 8 9 36 10 44 3 5 6 8 16 9 27 2-5 4-12 3-20-1-18-14-32-34-32z" fill="#20161A"/>
+    <circle cx="71" cy="62" r="2.4" fill="#2A1A12"/>
+    <circle cx="89" cy="62" r="2.4" fill="#2A1A12"/>
+    <path d="M73 73c3 4 11 4 14 0" stroke="#5E3220" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect x="96" y="104" width="30" height="20" rx="4" fill="#F2C230" transform="rotate(12 111 114)"/>
+    <path d="M60 128c10-10 26-14 40-10" stroke="#D9822B" stroke-width="12" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

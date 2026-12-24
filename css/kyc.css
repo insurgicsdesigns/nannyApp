@@ -1,0 +1,54 @@
+/* ============ KYC जानकारी (js/kyc.js) — builds on the legal-screen pieces in legal.css and about.css ============ */
+.ky-hero { background: linear-gradient(135deg, #EAF3FE 0%, #EAF8F0 100%); }
+.cn-ic.amber { background: #FFF4D6; color: #C27B16; }
+
+/* status card: overall state, progress and the four documents */
+.ky-status { margin: 16px 24px 0; padding: 14px 16px 10px; }
+.ky-st-top { display: flex; align-items: flex-start; gap: 10px; }
+.ky-st-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ky-st-txt b { font-size: 14.5px; font-weight: 600; color: #333; }
+.ky-st-txt small { font-size: 11.5px; color: #777; line-height: 1.5; }
+.pm-count.ky-count { margin: 12px 0 4px; }
+.ky-docs { display: flex; flex-direction: column; margin-top: 4px; }
+.ky-doc { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 0; text-align: left; }
+.ky-doc + .ky-doc { border-top: 1px solid #F1F3F6; }
+.ky-doc .pk-ic { width: 36px; height: 36px; flex-shrink: 0; border-radius: 11px; display: grid; place-items: center; }
+.ky-doc .pk-ic .ico { width: 17px; height: 17px; }
+.ky-doc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ky-doc-txt b { font-size: 13px; font-weight: 600; color: #333; }
+.ky-doc-txt b em { font-style: normal; font-weight: 500; font-size: 11px; color: #888; }
+.ky-doc-txt small { font-size: 11.5px; color: #777; }
+.ky-doc .chev-r { width: 9px; height: 9px; flex-shrink: 0; color: #999; }
+.ky-hint { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding-top: 10px; border-top: 1px dashed #E5EAF2; font-size: 11px; color: #8A93A3; }
+.ky-hint .ico { width: 12px; height: 12px; }
+.rule-note.ky-soon { margin-top: 14px; }
+
+/* how KYC happens: numbered steps joined by a line */
+.ky-steps { list-style: none; margin-top: 10px; }
+.ky-steps li { position: relative; display: flex; gap: 12px; padding-bottom: 14px; }
+.ky-steps li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 28px; bottom: 2px; width: 2px; border-radius: 2px; background: #E2EAF6; }
+.ky-no { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #EAF3FE; color: var(--blue); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.ky-steps li:last-child .ky-no { background: #E3F5EC; color: #1E8A55; }
+.ky-step-txt { display: flex; flex-direction: column; gap: 2px; padding-top: 3px; }
+.ky-step-txt b { font-size: 13px; font-weight: 600; color: #333; }
+.ky-step-txt small { font-size: 12px; color: #555; line-height: 1.55; }
+.certs-row.ky-profile { margin-top: 12px; }
+.ky-profile .cr-ic { background: #EFF2FE; color: #6466E9; }
+
+/* one document's information sheet */
+.ky-sh-top { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-right: 34px; }
+.ky-sh-top .pk-ic { width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; }
+.ky-sh-top .pk-ic .ico { width: 22px; height: 22px; }
+.ky-sh-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ky-sh-name h3 { font-size: 18px; font-weight: 700; color: #333; }
+.ky-sh-name small { font-size: 11.5px; color: #888; }
+.ky-sh-state { margin-top: 12px; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 500; }
+.ky-sh-state.ok { background: #E3F5EC; color: #1E8A55; }
+.ky-sh-state.sent { background: #FEF5E1; color: #9A680A; }
+.ky-sh-state.todo { background: #EEF1F5; color: #5F6B7A; }
+.ky-sh-h { margin-top: 16px; font-size: 13px; font-weight: 700; color: #333; }
+.ky-sh-p { margin-top: 4px; font-size: 12.5px; color: #555; line-height: 1.6; }
+.ky-sh-list { list-style: none; margin-top: 6px; }
+.ky-sh-list li { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; font-size: 12.5px; color: #444; line-height: 1.55; }
+.rule-note.ky-tip { margin: 16px 0 0; }
+.btn.ky-ok { width: 100%; margin-top: 20px; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 600; }

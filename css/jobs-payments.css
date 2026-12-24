@@ -1,0 +1,298 @@
+/* ============ MomKidCare – jobs & payments: my job applications, my earnings ============
+   Built from the parts the courses section uses (pop-out photo banner, how-it-works strip, chips, white cards,
+   CTA buttons; css/courses.css reads their accent from --crs) and the profile's onboarding timeline, in the app
+   blue for applications and the XD "My earning" mint for earnings. */
+
+.apps-screen { --crs: #1B7FF6; --crs-bg: #EAF3FE; }
+.earn-screen { --crs: #2E9E68; --crs-bg: #EAF8F0; }
+.work-screen .sec-label { margin: 30px 24px 12px; }
+.work-screen .btn.crs-cta { box-shadow: 0 8px 18px color-mix(in srgb, var(--crs) 28%, transparent); }
+.work-screen .btn.crs-ghost { border-color: color-mix(in srgb, var(--crs) 30%, #fff); }
+.work-screen .how-strip .hs-arrow { color: color-mix(in srgb, var(--crs) 45%, #fff); }
+.work-screen .certs-row .cr-ic { background: var(--crs-bg); color: var(--crs); }
+.work-screen .certs-row .cr-ic img { width: 20px; }
+.work-screen .help-pop { margin-top: 36px; }
+.rule-note.blue { background: #EEF5FE; color: #2A6CC4; }
+.jd-grid > .wide { grid-column: 1 / -1; }
+
+/* status pills */
+.state-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.state-chip.blue { background: #EAF3FE; color: #1B6FD8; }
+.state-chip.amber { background: #FFF4D6; color: #A9700F; }
+.state-chip.green { background: #E3F5EC; color: #1E8A55; }
+.state-chip.red { background: #FDE9E3; color: #C2583F; }
+.state-chip.grey { background: #F1F2F5; color: #7E8594; }
+
+/* menu: applications in progress */
+.menu-count.blue { background: #EAF3FE; color: #1B6FD8; }
+
+/* success sheet: a link to the new application under the XD button */
+.success-sheet .btn.see-app {
+  display: flex;
+  width: max-content;
+  margin: 14px auto 0;
+  padding: 4px 10px;
+  background: none;
+  color: var(--blue);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* ================= MY JOB APPLICATIONS ================= */
+.ap-hero { min-height: 120px; margin: 66px 21px 0; padding: 14px 112px 14px 18px; background: var(--crs-bg); }
+.ap-hero .pb-txt h4 { font-size: 15.5px; }
+.ap-hero .pb-txt p { font-size: 11.5px; }
+.ap-hero .pb-img.right { right: 8px; height: 178px; }
+.ap-hero .ch-stats b { color: var(--crs); }
+
+/* the next interview (yellow: the profile timeline's "in progress" colour) */
+.iv-teaser { width: calc(100% - 48px); margin: 0 24px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; }
+.iv-date {
+  width: 50px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 0 4px;
+  border-radius: 10px;
+  background: #FFF4D6;
+  color: #A9700F;
+  line-height: 1.2;
+}
+.iv-date small { font-size: 10px; font-weight: 600; }
+.iv-date b { font-size: 21px; font-weight: 700; color: #333; }
+.iv-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.iv-txt small { font-size: 10.5px; color: #777; }
+.iv-txt b { font-size: 14px; font-weight: 600; color: #333; }
+.iv-txt em { display: flex; align-items: center; gap: 4px; font-style: normal; font-size: 11px; color: #A9700F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iv-txt em .ico { width: 11px; height: 11px; flex-shrink: 0; }
+.iv-teaser .chev-r { width: 11px; height: 11px; color: #777; }
+
+.ap-list { display: flex; flex-direction: column; gap: 14px; margin: 14px 24px 0; }
+.ap-list .jobs-empty { padding-top: 14px; }
+.ap-card { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px 12px 12px; text-align: left; }
+.ap-icn { width: 46px; height: 46px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; background: #F3F4F9; }
+.ap-icn img { width: auto; height: 30px; max-width: 34px; object-fit: contain; }
+.ap-icn .ico { width: 20px; height: 20px; color: #4D99F1; }
+.ap-icn.c2 { background: #FEF5F6; }
+.ap-icn.c3 { background: #FDF9F0; }
+.ap-icn.c4 { background: #E7F0F4; }
+.ap-icn.c5 { background: #F0F5F9; }
+.ap-icn.c6 { background: #F5F2FA; }
+.ap-icn.c7 { background: #EEF6EF; }
+.ap-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ap-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ap-row b { font-size: 14px; font-weight: 600; color: #333; line-height: 1.4; }
+.ap-body small { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 11.5px; color: #4D99F1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-body small .ico { width: 12px; height: 12px; flex-shrink: 0; }
+.ap-body em { font-style: normal; font-size: 11px; color: #777; line-height: 1.45; }
+
+/* the four steps as one bar, in the profile timeline's colours: done green, now yellow, stopped red */
+.ap-seg { display: flex; gap: 4px; margin: 6px 0 2px; }
+.ap-seg i { flex: 1; height: 5px; border-radius: 3px; background: #E8EBF1; }
+.ap-seg i.done { background: #55B685; }
+.ap-seg i.now { background: #F3C14E; }
+.ap-seg i.stop { background: #E06B55; }
+
+.certs-row.ap-find { margin-top: 22px; }
+
+/* application detail: the course-detail hero with the matching course's photo and colours */
+.ap-top { position: relative; display: flex; align-items: flex-end; min-height: 150px; margin: 54px 21px 0; padding: 16px 146px 16px 18px; border-radius: 16px; background: var(--bg); }
+.ap-top::after { content: ""; position: absolute; right: 14px; bottom: 0; width: 116px; height: 116px; border-radius: 50% 50% 0 0; background: var(--soft); }
+.ap-top-txt { position: relative; z-index: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ap-top .cat-chip { background: #fff; }
+.ap-top .cat-chip .en { margin-left: 2px; font-size: 10px; font-weight: 500; }
+.ap-top .cat-chip .ico { width: 13px; height: 13px; }
+.ap-top h3 { font-size: 16.5px; font-weight: 700; color: #262626; line-height: 1.4; }
+.ap-top p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; min-width: 0; font-size: 12px; color: #555; line-height: 1.45; }
+.ap-top p .ico { width: 12px; height: 12px; flex-shrink: 0; color: var(--accent); }
+.ap-top p .sep { width: 1px; height: 12px; margin: 0 4px; flex-shrink: 0; background: color-mix(in srgb, var(--accent) 35%, #fff); }
+.ap-top .at-loc { display: inline-flex; align-items: flex-start; gap: 4px; min-width: 0; }
+.ap-top .at-loc .ico { margin-top: 3px; }
+.ap-top small { font-size: 10.5px; color: #888; }
+.ap-photo { position: absolute; z-index: 1; right: 8px; bottom: 0; max-width: 136px; max-height: 190px; pointer-events: none; }
+.ap-art { position: absolute; z-index: 1; right: 40px; bottom: 26px; width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.ap-art img { width: 36px; height: 36px; object-fit: contain; }
+.ap-art .ico { width: 28px; height: 28px; color: var(--accent); }
+
+.ap-status { margin: 16px 24px 0; padding: 14px 16px 16px; }
+.as-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.as-top > span:first-child { font-size: 12.5px; font-weight: 600; color: #777; }
+.ap-status .ap-seg { margin-top: 12px; }
+.as-step { display: block; margin-top: 4px; font-size: 10.5px; color: #888; }
+.ap-status h4 { margin-top: 10px; font-size: 16px; font-weight: 700; color: #262626; line-height: 1.4; }
+.ap-status p { margin-top: 4px; font-size: 12.5px; color: #555; line-height: 1.6; }
+.ap-status .btn.crs-cta, .ap-status .btn.crs-ghost { width: 100%; margin: 14px 0 0; }
+.ap-status .btn.crs-ghost { margin-top: 10px; }
+
+.iv-card { margin: 0 24px; padding: 14px 16px 16px; }
+.iv-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #EEF0F3; }
+.iv-when { display: flex; flex-direction: column; }
+.iv-when b { font-size: 15px; font-weight: 600; color: #333; }
+.iv-when small { font-size: 11.5px; color: #777; }
+.iv-facts { margin-top: 14px; }
+.ti-rules.iv-tips { margin-top: 12px; }
+
+/* status timeline: the profile's onboarding steps, plus a date and a line about each step */
+.pf-steps.ap-timeline { margin: 4px 0 0; padding: 0 28px 0 38px; }
+.ap-timeline li { padding-bottom: 20px; }
+.ap-timeline li:last-child { padding-bottom: 0; }
+.ap-timeline p { margin-top: 2px; font-size: 11.5px; color: #888; line-height: 1.5; }
+.ap-timeline li.now span { font-weight: 600; }
+.ap-timeline li.stop::before { border-color: #E06B55; background: radial-gradient(circle, #E06B55 0 4px, #fff 4.5px); }
+.ap-timeline li.stop span { color: #C2583F; font-weight: 600; }
+.ap-timeline li.todo b { color: #9AA0A6; }
+
+.ap-job { margin: 0 24px; padding: 14px 16px 16px; }
+.ap-job .jd-grid { margin-top: 14px; }
+.ap-job .jd-grid:first-child { margin-top: 0; }
+.ap-job .btn.crs-ghost { width: 100%; margin: 16px 0 0; }
+
+/* withdraw asks for a second tap, like deleting a bank account */
+.ap-withdraw {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% - 48px);
+  margin: 24px 24px 0;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid #F3C9C0;
+  background: #fff;
+  color: #C2583F;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.ap-withdraw .ico { width: 15px; height: 15px; }
+.ap-withdraw.armed { background: #E04B3F; border-color: #E04B3F; color: #fff; }
+.ap-note { margin: 8px 24px 0; font-size: 11px; color: #999; text-align: center; }
+
+/* ================= MY EARNINGS ================= */
+/* total earnings: a mint card in the shape of the insurance card */
+.earn-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 24px 21px 0;
+  padding: 18px 20px 16px;
+  border-radius: 18px;
+  background: linear-gradient(130deg, #1F8A5B 0%, #2EA56F 55%, #45BE86 100%);
+  box-shadow: 0 12px 26px rgba(46, 158, 104, .28);
+  color: #fff;
+}
+.earn-hero::before { content: ""; position: absolute; right: -44px; top: -56px; width: 164px; height: 164px; border-radius: 50%; background: rgba(255, 255, 255, .1); }
+.eh-top { position: relative; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .92); }
+.eh-top .ico { width: 24px; height: 24px; }
+.eh-amt { position: relative; display: block; margin-top: 2px; font-size: 32px; font-weight: 700; letter-spacing: .3px; }
+.eh-since { position: relative; display: block; font-size: 11.5px; color: rgba(255, 255, 255, .86); }
+.eh-stats { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.eh-stats div { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .16); }
+.eh-stats small { font-size: 10.5px; color: rgba(255, 255, 255, .9); }
+.eh-stats b { font-size: 16px; font-weight: 700; }
+
+/* "did the family pay you?" */
+.py-ask { margin: 16px 24px 0; padding: 14px 16px 16px; border: 1.5px solid #F7DFA0; background: #FFFCF3; box-shadow: none; }
+.py-ask.issue { border-color: #F3C9C0; background: #FFF8F6; }
+.pa-top { display: flex; align-items: center; gap: 10px; }
+.pa-ic { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; background: #FFF4D6; color: #A9700F; display: grid; place-items: center; }
+.py-ask.issue .pa-ic { background: #FDE9E3; color: #C2583F; }
+.pa-ic .ico { width: 17px; height: 17px; }
+.pa-top b { font-size: 14px; font-weight: 600; color: #333; line-height: 1.4; }
+.py-ask p { margin-top: 8px; font-size: 12px; color: #666; line-height: 1.6; }
+.pa-btns { display: flex; gap: 10px; margin-top: 12px; }
+.pa-btns .btn.crs-cta, .pa-btns .btn.crs-ghost { flex: 1; width: auto; margin: 0; padding: 9px 10px; font-size: 13.5px; }
+
+/* payout account: a small tile of the XD dark bank card */
+.bank-row { width: calc(100% - 48px); margin: 16px 24px 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; }
+.br-ic { width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; background: linear-gradient(110deg, #191F31 0%, #272D3F 100%); color: #fff; display: grid; place-items: center; }
+.br-ic .ico { width: 19px; height: 19px; }
+.bank-row.missing .br-ic { background: #FEFBED; color: #E8892B; }
+.br-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.br-txt small { font-size: 10.5px; color: #888; }
+.br-txt b { font-size: 14px; font-weight: 600; color: #333; }
+.br-txt em { font-style: normal; font-size: 11px; color: #777; line-height: 1.4; }
+.bank-row.missing .br-txt b { color: #C2583F; }
+.bank-row .chev-r { width: 11px; height: 11px; color: #777; }
+.earn-screen .how-strip { margin-top: 18px; }
+
+/* six months of earnings; the month still running is striped */
+.ec-card { margin: 0 24px; padding: 14px 14px 12px; }
+.ec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ec-head b { font-size: 13.5px; font-weight: 600; color: #333; }
+.ec-head small { font-size: 10.5px; color: #999; }
+.ec-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 12px; }
+.ec-bar { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 0 3px; border-radius: 8px; transition: background .15s; }
+.ec-bar:hover { background: #F4FAF7; }
+.ec-bar.on { background: var(--crs-bg); }
+.ec-bar em { font-style: normal; font-size: 9.5px; font-weight: 600; color: #555; }
+.ec-bar.zero em { color: #BBB; }
+.ec-track { width: 22px; height: 96px; display: flex; align-items: flex-end; border-radius: 6px; background: #F2F5F9; overflow: hidden; }
+.ec-track i { display: block; width: 100%; border-radius: 6px; background: #6AD09D; transition: height .4s; }
+.ec-bar.on .ec-track i { background: var(--crs); }
+.ec-bar.now .ec-track i { background: repeating-linear-gradient(135deg, #8FDAB2 0 4px, #C9F0DA 4px 8px); }
+.ec-bar small { font-size: 9.5px; color: #777; white-space: nowrap; }
+.ec-bar.on small { color: var(--crs); font-weight: 600; }
+.ec-note { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 10.5px; color: #999; }
+.ec-note i { width: 12px; height: 8px; border-radius: 2px; background: repeating-linear-gradient(135deg, #8FDAB2 0 3px, #C9F0DA 3px 6px); }
+
+/* payment history, month by month */
+.py-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 24px 0; }
+.py-list .jobs-empty { padding-top: 10px; }
+.pg-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 4px 8px; }
+.pg-head b { font-size: 13px; font-weight: 600; color: #444; }
+.pg-head span { font-size: 12px; font-weight: 600; color: #777; }
+.pg-card { padding: 2px 12px; }
+.py-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 0; text-align: left; }
+.py-row + .py-row { border-top: 1px solid #EFF1F4; }
+.py-ic { width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; background: #EAF8F0; color: #2E9E68; display: grid; place-items: center; }
+.py-ic.bonus { background: #EDF2FC; }
+.py-ic .ico { width: 18px; height: 18px; }
+.py-ic img { width: 20px; }
+.py-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.py-txt b { font-size: 13.5px; font-weight: 600; color: #333; }
+.py-txt small { font-size: 11px; color: #777; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.py-amt { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+.py-amt b { font-size: 14px; font-weight: 700; color: #262626; }
+.py-amt b.soon { color: #8A93A5; }
+.earn-screen .more-toggle { margin-top: 14px; }
+.earn-screen .refer-card { width: calc(100% - 48px); margin: 30px 24px 0; }
+
+/* payment details */
+.py-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 24px 21px 0; padding: 22px 16px 18px; border-radius: 18px; background: #EFFDF5; text-align: center; }
+.py-hero.amber { background: #FFFBEF; }
+.py-hero.red { background: #FFF6F4; }
+.py-hero.blue { background: #F1F7FE; }
+.ph-ic { width: 54px; height: 54px; margin-bottom: 4px; border-radius: 50%; background: #fff; color: #2E9E68; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0, 0, 0, .06); }
+.ph-ic .ico { width: 24px; height: 24px; }
+.ph-ic img { width: 28px; }
+.py-hero > small { font-size: 12.5px; font-weight: 500; color: #555; }
+.py-hero > b { font-size: 30px; font-weight: 700; color: #1E8A55; line-height: 1.25; }
+.py-hero.amber > b { color: #A9700F; }
+.py-hero.red > b { color: #C2583F; }
+.py-hero.blue > b { color: #1B6FD8; }
+.py-hero p { margin-top: 4px; font-size: 11.5px; color: #777; }
+.py-facts { margin: 0 24px; padding: 14px 16px; }
+.py-facts .jd-grid { margin-top: 0; }
+.py-break { margin: 0 24px; padding: 2px 16px 0; overflow: hidden; }
+.pb-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 12.5px; color: #666; }
+.pb-row + .pb-row { border-top: 1px solid #EFF1F4; }
+.pb-row b { font-size: 13px; font-weight: 600; color: #333; text-align: right; }
+.pb-row.plus b { color: #1E8A55; }
+.pb-row.minus b { color: #C2583F; }
+.pb-row.total { margin: 0 -16px; padding: 12px 16px; background: #F3FBF7; }
+.pb-row.total span { font-weight: 600; color: #333; }
+.pb-row.total b { font-size: 15px; color: #1E8A55; }
+.certs-row.py-job { margin-top: 16px; }
+.btn.crs-cta.py-receipt { margin-top: 18px; }

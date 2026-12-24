@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MomKidCare – नैनी ऐप</title>
+<meta name="theme-color" content="#1B7FF6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/courses.css">
+<link rel="stylesheet" href="css/jobs-payments.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/legal.css">
+<link rel="stylesheet" href="css/kyc.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/notifications.css">
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <!-- ============ SPLASH ============ -->
+  <section class="screen auth active" id="screen-splash">
+    <img class="logo center" src="assets/mkc-logo.svg" alt="MomKidCare – dedicated to her">
+    <!-- designer artwork: SP App/Icons/Signin Screens/Group 13273 (+ the badge card of Group 13272) -->
+    <div class="splash-hero">
+      <img class="hero-art" src="SP%20App/Icons/Signin%20Screens/Group%2013273.svg" alt="MomKidCare नैनी">
+      <div class="verified-badge">
+        <img src="SP%20App/Icons/Signin%20Screens/noun-shield-8131211%20copy.svg" alt="">
+        <span><span class="vb-num">100%</span> वेरिफाइड जॉब्स</span>
+      </div>
+    </div>
+    <h1 class="splash-title">अपने क्षेत्र में काम<br>ढूंढें !</h1>
+    <p class="splash-sub">मां और बच्चे की देखभाल के काम में<br>अपना करियर बनाएं।</p>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <button class="btn yellow big" id="btnStart">आइए शुरू करें <span class="chev" aria-hidden="true"></span></button>
+  </section>
+
+  <!-- ============ LOGIN ============ -->
+  <section class="screen auth" id="screen-login">
+    <!-- designer artwork: SP App/Icons/Signin Screens/Group 12965 -->
+    <div class="hero"><img class="hero-art" src="SP%20App/Icons/Signin%20Screens/Group%2012965.svg" alt="नैनी"></div>
+    <div class="auth-body">
+      <img class="logo" src="assets/mkc-logo.svg" alt="MomKidCare – dedicated to her">
+      <h2 class="auth-title">लॉगिन करें या नया खाता बनाएं</h2>
+      <p class="auth-sub">अपना मोबाइल नंबर दर्ज करके शुरू करें</p>
+      <div class="phone-field">
+        <span class="f-icn"><i class="ico i-call" aria-hidden="true"></i></span>
+        <span class="f-sep"></span>
+        <span class="f-cc">🇮🇳 +91 <i class="ico i-chevron-down car" aria-hidden="true"></i></span>
+        <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" placeholder="मोबाइल नंबर" autocomplete="tel">
+      </div>
+      <p class="otp-note">आपके मोबाइल नंबर की पुष्टि के लिए हम<br>SMS के माध्यम से OTP भेजेंगे</p>
+      <label class="agree">
+        <input type="checkbox" id="agreeChk">
+        <span class="box">✓</span>
+        <span>I agree to <button type="button" class="agree-link" data-go="screen-terms">Terms &amp; Conditions.</button></span>
+      </label>
+      <!-- designer OTP icons: grey while the button is disabled, white once it is blue -->
+      <button class="btn blue big" id="btnSendOtp" disabled>
+        <img class="ic-off" src="SP%20App/Icons/Signin%20Screens/Group%203274.svg" alt="">
+        <img class="ic-on" src="SP%20App/Icons/Signin%20Screens/lock%20icon.svg" alt="">
+        OTP भेजें <span class="chev" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ OTP ============ -->
+  <section class="screen auth" id="screen-otp">
+    <button class="back-btn" data-back="screen-login" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+    <div class="hero"><img class="hero-art" src="SP%20App/Icons/Signin%20Screens/Group%2012965.svg" alt="नैनी"></div>
+    <div class="auth-body">
+      <img class="logo" src="assets/mkc-logo.svg" alt="MomKidCare – dedicated to her">
+      <h2 class="auth-title">OTP सत्यापन</h2>
+      <p class="auth-sub" id="otpSentTo">+91 9818848581 पर भेजा गया OTP दर्ज करें</p>
+      <div class="otp-row" id="otpRow">
+        <input class="otp-box" type="tel" inputmode="numeric" maxlength="1">
+        <input class="otp-box" type="tel" inputmode="numeric" maxlength="1">
+        <input class="otp-box" type="tel" inputmode="numeric" maxlength="1">
+        <input class="otp-box" type="tel" inputmode="numeric" maxlength="1">
+        <input class="otp-box" type="tel" inputmode="numeric" maxlength="1">
+        <input class="otp-box" type="tel" inputmode="numeric" maxlength="1">
+      </div>
+      <p class="otp-help">
+        <span class="err hidden" id="otpError">अमान्य OTP, कृपया पुनः प्रयास करें।<br></span>
+        <span id="otpAsk">क्या आपको OTP नहीं मिला?<br></span>
+        <span id="otpTimer">49 सेकंड में पुनः प्रयास करें</span>
+        <a href="#" id="resendLink" class="hidden">Resend code</a>
+      </p>
+      <button class="btn deep big" id="btnVerify">
+        <i class="ico i-shield" aria-hidden="true"></i>
+        सत्यापित करें <span class="chev" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION ============ -->
+  <section class="screen auth" id="screen-location">
+    <div class="hero"><img class="hero-art" src="SP%20App/Icons/Signin%20Screens/Group%2012965.svg" alt="नैनी"></div>
+    <h2 class="loc-title" id="locTitle">अपनी Location दर्ज करें</h2>
+    <p class="loc-sub" id="locSub">नजदीकी जॉब्स दिखाने के लिए आपकी लोकेशन जरूरी है</p>
+    <div class="map-circle">
+      <img class="map-art" src="SP%20App/Icons/Signin%20Screens/5663353_2954444.svg" alt="">
+      <img class="map-pin" src="SP%20App/Icons/Signin%20Screens/Location.svg" alt="">
+    </div>
+    <p class="fetching">Fetching your location....</p>
+    <button class="btn blue big" id="btnLocation">
+      <i class="ico i-locate" aria-hidden="true"></i>
+      <span id="btnLocationLabel">लोकेशन चालू करें</span>
+    </button>
+  </section>
+
+  <!-- ============ AREA ============ -->
+  <section class="screen auth" id="screen-area">
+    <div class="hero"><img class="hero-art" src="SP%20App/Icons/Signin%20Screens/Group%2012965.svg" alt="नैनी"></div>
+    <h2 class="area-title">
+      <img src="SP%20App/Icons/Signin%20Screens/Location.svg" width="17" height="21" alt="">
+      काम के लिए अपना क्षेत्र चुनें
+    </h2>
+    <p class="area-sub">आप किस एरिया में रहते हैं?</p>
+    <div class="search-field">
+      <i class="ico i-search" aria-hidden="true"></i>
+      <input id="areaInput" type="text" placeholder="जैसे मालवीय नगर, दिल्ली">
+    </div>
+    <button class="btn grey big" id="btnArea" disabled>आगे बढ़ें</button>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="screen dash" id="screen-dashboard">
+    <div class="statusbar">
+      <span class="time">9:41</span>
+      <span class="sb-icons">
+        <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1F2430"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#1F2430"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#1F2430"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#1F2430"/></svg>
+        <svg width="15" height="11" viewBox="0 0 16 12"><path d="M8 9.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM8 5.6c-1.8 0-3.4.7-4.6 1.9l1.4 1.4A4.5 4.5 0 0 1 8 7.6c1.2 0 2.4.5 3.2 1.3l1.4-1.4A6.5 6.5 0 0 0 8 5.6zM8 1.7A10.4 10.4 0 0 0 .7 4.6L2 6a8.4 8.4 0 0 1 12 0l1.3-1.4A10.4 10.4 0 0 0 8 1.7z" fill="#1F2430" transform="translate(0,-1.2)"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#1F2430" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#1F2430"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1F2430" fill-opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <header class="dash-head">
+      <img class="logo tiny" src="assets/mkc-logo.svg" alt="MomKidCare – dedicated to her">
+      <div class="head-right">
+        <button class="icon-btn bell" data-go="screen-notifications" aria-label="सूचनाएं">
+          <svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2.4c-.62 0-1.05.43-1.05 1v.55C6.35 4.5 4.6 6.75 4.6 9.5v4.15L3.1 15.8c-.36.52-.02 1.12.62 1.12h12.56c.64 0 .98-.6.62-1.12L15.4 13.65V9.5c0-2.75-1.75-5-4.35-5.55V3.4c0-.57-.43-1-1.05-1z" fill="currentColor"/><circle cx="9.6" cy="19.2" r="1.75" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2.6 1.2C1.2 2.8.8 5.1 1.2 7.9M17.4 1.2c1.4 1.6 1.8 3.9 1.4 6.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="dot-red hidden" id="bellDot"></span>
+        </button>
+        <button class="icon-btn menu" id="btnMenu" aria-label="मेनू">
+          <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><rect y=".15" width="16" height="1.7" rx=".85" fill="currentColor"/><rect y="5.15" width="16" height="1.7" rx=".85" fill="currentColor"/><rect y="10.15" width="16" height="1.7" rx=".85" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="dash-scroll">
+      <div class="profile-row">
+        <div class="avatar"><span>L</span><i class="st-dot"></i></div>
+        <div class="p-info">
+          <h3>नमस्ते, लक्ष्मी!</h3>
+          <p>स्टेटस: <span class="en">Onboarded</span></p>
+        </div>
+      </div>
+      <div class="loc-row">
+        <i class="ico i-pin" aria-hidden="true"></i>
+        <span id="dashArea" class="en">Karkarduma, Delhi</span>
+      </div>
+
+      <!-- action for you: task cards whose photo pops out of the card (XD). The KYC card is the first; js/actions.js
+           adds a card for every other open task after it and turns them every 3 seconds. -->
+      <section class="action-sec">
+        <h4 class="sec-title">आपके लिए जरूरी कार्य<span class="en">(Action for you)</span></h4>
+        <div class="ac-track" id="actionTrack" role="region" aria-roledescription="carousel" aria-label="आपके लिए जरूरी कार्य">
+          <div class="ac-slide" data-card="kyc">
+            <div class="kyc-card">
+              <div class="kyc-txt">
+                <h5>अपनी KYC अपडेट करें</h5>
+                <p>चुने हुए विशेषज्ञों के पैनल से सही<br>और भरोसेमंद मार्गदर्शन पाएं</p>
+                <button class="kyc-go" data-go="screen-kyc">शुरू करें <span class="chev" aria-hidden="true"></span></button>
+              </div>
+              <img class="kyc-img" src="SP%20App/Images/freepik_indian-babysitter-wearing_2771498441.png" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="dots blue ac-dots hidden" id="actionDots"></div>
+      </section>
+
+      <!-- job categories -->
+      <section class="dash-sec">
+        <h4 class="sec-title">काम के प्रकार (Job categories)</h4>
+        <p class="sec-sub">अपनी सुविधा के अनुसार काम चुनें,&nbsp; अप्लाई करें</p>
+        <div class="cat-grid">
+          <button class="cat c1" data-cat="जापा" data-cat-en="(Japa)"><img src="assets/categories/japa.png" alt="">जापा<small class="en">(Japa)</small></button>
+          <button class="cat c2" data-cat="नैनी" data-cat-en="(Nanny)"><img src="assets/categories/nanny.png" alt="">नैनी<small class="en">(Nanny)</small></button>
+          <button class="cat c3" data-cat="बेबीसिटर" data-cat-en="(Babysitter)"><img src="assets/categories/babysitter.png" alt="">बेबीसिटर<small class="en">(Babysitter)</small></button>
+          <button class="cat c4" data-cat="बेबी मेड" data-cat-en="(BabyMaid)"><img src="assets/categories/babymaid.png" alt="">बेबी मेड<small class="en">(BabyMaid)</small></button>
+          <button class="cat c5 wide" data-cat="माँ-शिशु मालिश" data-cat-en="(MBM)">
+            <span class="mbm-art"><img src="assets/categories/mbm.svg" alt=""></span>
+            <span class="mbm-txt">
+              <b>माँ-शिशु मालिश <small class="en">(MBM)</small><em class="mbm-new">नया</em></b>
+              <span class="mbm-sub">डिलीवरी के बाद माँ और नवजात शिशु की मालिश</span>
+              <span class="mbm-tags">
+                <span><i class="ico i-clock-outline" aria-hidden="true"></i>1–2 घंटे की विज़िट</span>
+                <span><i class="ico i-home-outline" aria-hidden="true"></i>घर पर काम</span>
+              </span>
+            </span>
+            <span class="chev-r" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="jobtype-box">
+          <button class="jobtype-card" data-sheet="h24">
+            <span class="hrs">24<small>Hrs</small></span>
+            <span class="jt-txt"><b>फुल-टाइम (24 घंटे) के काम</b><span>जापा / नैनी / बेबीसिटर</span></span>
+            <span class="chev-r" aria-hidden="true"></span>
+          </button>
+          <button class="jobtype-card" data-sheet="h10">
+            <span class="hrs">10<small>Hrs</small></span>
+            <span class="jt-txt"><b>पार्ट-टाइम (10 घंटे) के काम</b><span>जापा / नैनी / बेबीसिटर</span></span>
+            <span class="chev-r" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- help -->
+      <div class="help-card">
+        <div class="hc-txt">
+          <h5>क्या आपको मदद चाहिए?</h5>
+          <p>हमारे जॉब सलाहकार आपकी मदद करने के लिए तैयार हैं।</p>
+          <div class="help-btns">
+            <button class="btn yellow xs" data-soon><i class="ico i-chat" aria-hidden="true"></i>चैट करें</button>
+            <button class="btn ghost xs" data-soon><i class="ico i-phone" aria-hidden="true"></i>कॉल करें</button>
+          </div>
+        </div>
+        <span class="agent-ring"><img class="agent-img" src="SP%20App/Images/woman-wearing-headset-with-smile-her-face.png" alt="सपोर्ट"></span>
+      </div>
+
+      <!-- nearby locations: live jobs grouped by city → area (jobs.js) -->
+      <section class="dash-sec nearby">
+        <h4 class="sec-title">आपके नज़दीक के क्षेत्रों में नौकरियां<span class="en">(Jobs in nearby locations)</span></h4>
+        <div class="city-tabs" id="cityTabs" role="tablist"></div>
+        <div class="area-scroll" id="areaCards"></div>
+      </section>
+
+      <!-- best jobs: every live demand in Demand & Supply, streamed by server.js (jobs.js) -->
+      <section class="dash-sec best">
+        <h4 class="sec-title">आपके लिए बेस्ट जॉब <i class="live-pill off" data-live>ऑफ़लाइन</i><span>(आपकी प्रोफाइल और अनुभव के अनुसार)</span></h4>
+        <div class="best-jobs" id="dashJobs"></div>
+        <button class="view-more en" data-go="screen-jobs">View More <b id="dashJobsCount"></b><span class="chev-r" aria-hidden="true"></span></button>
+      </section>
+
+      <!-- benefits -->
+      <section class="benefits">
+        <h4 class="center-title">आपके लिए खास फायदे और सुविधाएं<span class="en">(Benefits &amp; Services, Just for You)</span></h4>
+        <div class="benefit-scroll">
+          <div class="benefit-card" data-go="screen-insurance" role="link" tabindex="0">
+            <div class="bc-txt">
+              <h5>चिकित्सा बीमा सुविधा</h5>
+              <p>आपकी सुरक्षा हमारे लिए महत्वपूर्ण है</p>
+              <p class="b2">बीमा की पूरी जानकारी और क्लेम का तरीका यहाँ देखें</p>
+              <span class="btn sm">और देखें</span>
+            </div>
+            <img class="bc-img" src="SP%20App/Images/mother-joyfully-holding-baby.png" alt="">
+          </div>
+          <div class="benefit-card" data-go="screen-refer" role="link" tabindex="0">
+            <div class="bc-txt">
+              <h5>₹1000 तक बोनस</h5>
+              <p>अपनी सहेली को काम दिलवाएं</p>
+              <p class="b2">अपनी सहेली को हमारे साथ जोड़ें और हर सफल जॉइनिंग पर बोनस पाएं</p>
+              <span class="btn sm">रेफर करें</span>
+            </div>
+            <img class="bc-gift" src="SP%20App/Icons/Homescreen/GIft%20pop.svg" alt="">
+          </div>
+        </div>
+        <button class="pay-strip" data-go="screen-bank">
+          <span class="pi"><i class="ico i-wallet" aria-hidden="true"></i></span>
+          <span class="ps-txt"><b>सुरक्षित और समय पर भुगतान</b><span>हर महीने बिना किसी देरी के सीधे आपके बैंक खाते में आपकी मेहनत की कमाई सुरक्षित रूप से प्राप्त करें।</span></span>
+          <span class="chev-r" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <!-- why choose -->
+      <section class="why">
+        <h4 class="why-title">MomKidCare क्यों चुनें?</h4>
+        <div class="why-wrap">
+          <div class="watermark">5000+<span>Jobs given</span></div>
+          <img class="why-img" src="SP%20App/Images/joyful-mother-with-baby.png" alt="MomKidCare">
+          <div class="why-card">
+            <ul>
+              <li><span class="wi"><i class="ico i-users" aria-hidden="true"></i></span>महिलाओं के लिए, महिलाओं द्वारा</li>
+              <li><span class="wi"><i class="ico i-star" aria-hidden="true"></i></span>100% सुरक्षित व वेरीफाइड जॉब्स</li>
+              <li><span class="wi"><i class="ico i-award" aria-hidden="true"></i></span>10000+ Client Served in NCR</li>
+            </ul>
+            <p>हमारा अत्याधुनिक प्लेटफॉर्म बेहद सुरक्षित और प्रमाणित केयरगिविंग सेवाएं प्रदान करता है। यह बेहतरीन पेशेवर मानकों के साथ काम करता है, जिससे एक ऐसा संतुलित और सुरक्षित माहौल बनता है जहाँ हर परिवार बेफिक्र रह सके।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq">
+        <h4>अक्सर पूछे जाने वाले प्रश्न</h4>
+        <div class="faq-item open">
+          <button class="faq-q">मुझे सैलरी कैसे और कब मिलेगी?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">पहले महीने की सैलरी आपको हमारे माध्यम से आपके बैंक अकाउंट में ट्रांसफर की जाएगी। इसके बाद, दूसरे महीने से आपकी सैलरी सीधे क्लाइंट द्वारा दी जाएगी, जो बैंक ट्रांसफर या कैश के रूप में हो सकती है।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">क्या मैं पार्ट-टाइम काम कर सकती हूँ?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">हाँ, आप अपनी सुविधा के अनुसार 10 घंटे (पार्ट-टाइम) या 24 घंटे (फुल-टाइम) का काम चुन सकती हैं। अप्लाई करते समय आप अपनी पसंद चुन सकती हैं।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">क्या मुझे अपने आसपास काम मिलेगा?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">हम आपकी लोकेशन के आधार पर आपके नजदीकी क्षेत्र में ही काम दिलाने की पूरी कोशिश करते हैं, ताकि आपको आने-जाने में आसानी हो।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">अगर मुझे जॉब पसंद न आए या कोई इमरजेंसी की स्थिति बन जाए तो मुझे क्या करना चाहिए?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">आप तुरंत हमारी सपोर्ट टीम से चैट या कॉल के माध्यम से संपर्क कर सकती हैं। हमारी टीम आपकी समस्या का जल्द से जल्द समाधान करेगी।</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- bottom nav (XD): frosted pill; the active tab gets a light-blue circle -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="home"><i class="ico i-home-fill" aria-hidden="true"></i>होम</button>
+      <button class="nav-item" data-nav="jobs"><i class="ico i-search" aria-hidden="true"></i>नौकरियां<span class="nav-badge hidden" id="jobsBadge"></span></button>
+      <button class="nav-item" data-nav="idcard"><i class="ico i-idcard-outline" aria-hidden="true"></i>आईडी कार्ड</button>
+      <button class="nav-item" data-nav="courses"><i class="ico i-play" aria-hidden="true"></i>कोर्स</button>
+      <button class="nav-item" data-nav="profile"><i class="ico i-profile" aria-hidden="true"></i>प्रोफाइल</button>
+    </nav>
+  </section>
+
+  <!-- ============ JOBS (live from Demand & Supply) ============ -->
+  <!-- built only from XD parts: category tiles + count bubble, city tabs, section title, best-job cards -->
+  <section class="screen page jobs-screen" id="screen-jobs">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-dashboard" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>नौकरियां</h2>
+    </header>
+    <div class="jobs-scroll">
+      <div class="jcat-row" id="jobFilters" role="group" aria-label="काम के प्रकार"></div>
+      <div class="city-tabs jobs-cities" id="jobCities" role="tablist" aria-label="शहर"></div>
+      <div class="jobs-head">
+        <h4 class="sec-title" id="jobsTitle">सभी नौकरियां</h4>
+        <button class="jobs-reset hidden" id="jobsReset" data-clear-all>सभी देखें<span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+      <div class="jobs-list" id="jobsList"></div>
+    </div>
+  </section>
+
+  <!-- ============ MENU (XD: Menu bar) ============ -->
+  <section class="screen menu-screen" id="screen-menu">
+    <header class="menu-head">
+      <button class="back-btn" data-back="screen-dashboard" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <img class="logo tiny center" src="assets/mkc-logo.svg" alt="MomKidCare – dedicated to her">
+      <span></span>
+    </header>
+    <div class="menu-scroll">
+      <button class="profile-card" data-go="screen-profile">
+        <div class="avatar"><span>L</span><i class="st-dot"></i></div>
+        <div class="p-name">
+          <h4>लक्ष्मी</h4>
+          <p class="en" data-contact-phone>+91 9909035673</p>
+        </div>
+        <span class="chev-r" aria-hidden="true"></span>
+      </button>
+
+      <h5 class="group-title en">Your Services</h5>
+      <div class="menu-card plain">
+        <button class="menu-row" data-go="screen-jobs"><span class="mi"><i class="ico i-search" aria-hidden="true"></i></span>नौकरियां<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row" data-go="screen-courses"><span class="mi"><i class="ico i-play" aria-hidden="true"></i></span>कोर्स<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row" data-go="screen-certificates"><span class="mi"><i class="ico i-award" aria-hidden="true"></i></span>मेरे प्रमाणपत्र<span class="menu-count" id="menuCertCount"></span><span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row" data-go="screen-idcard"><span class="mi"><i class="ico i-idcard-outline" aria-hidden="true"></i></span>आईडी कार्ड<span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+
+      <h5 class="group-title en">Jobs &amp; Payments</h5>
+      <div class="menu-card">
+        <button class="menu-row" data-go="screen-applications"><span class="mi"><i class="ico i-documents" aria-hidden="true"></i></span>मेरे नौकरी आवेदन<span class="menu-count blue hidden" id="menuAppCount"></span><span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row" data-go="screen-earnings"><span class="mi"><i class="ico i-earning" aria-hidden="true"></i></span>मेरी कमाई<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row" data-go="screen-bank"><span class="mi"><i class="ico i-bank" aria-hidden="true"></i></span>बैंक खाता<span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+
+      <div class="help-pop">
+        <h5>क्या आपको मदद चाहिए?</h5>
+        <div class="hp-card">
+          <p>हमारे जॉब सलाहकार आपकी मदद करने के लिए तैयार हैं।</p>
+          <div class="help-btns">
+            <button class="btn yellow xs" data-soon><i class="ico i-chat" aria-hidden="true"></i>चैट करें</button>
+            <button class="btn dark xs" data-soon><i class="ico i-phone" aria-hidden="true"></i>कॉल करें</button>
+          </div>
+          <img class="hp-img" src="SP%20App/Images/woman-wearing-headset-with-smile-her-face.png" alt="सपोर्ट">
+        </div>
+      </div>
+
+      <button class="refer-card" data-go="screen-refer">
+        <span class="rc-txt"><b>रेफर करें और बोनस कमाएं</b><span>अपनी सहेली को हमारे साथ काम दिलवाएं और बोनस पाएं।</span></span>
+        <img class="rc-gift" src="assets/gift-blue.svg" alt="">
+        <span class="chev-r" aria-hidden="true"></span>
+      </button>
+
+      <h5 class="group-title en">About</h5>
+      <div class="menu-card">
+        <button class="menu-row en" data-go="screen-settings"><span class="mi"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.7c0 .2.2.4.5.4h4c.3 0 .5-.2.5-.4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span>My Settings<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row en" data-go="screen-about"><span class="mi"><i class="ico i-info" aria-hidden="true"></i></span>About Mkc<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row en" data-go="screen-privacy"><span class="mi"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M18 9h-1V7A5 5 0 0 0 7 7v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9zm4 9.7V18h-2v-1.3a2 2 0 1 1 2 0z"/></svg></span>Privacy Policy<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row en" data-go="screen-terms"><span class="mi"><i class="ico i-document" aria-hidden="true"></i></span>Terms and Condition<span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+
+      <h5 class="group-title en">My Account</h5>
+      <div class="menu-card">
+        <button class="menu-row" data-logout><span class="mi"><i class="ico i-logout" aria-hidden="true"></i></span>लॉग आउट<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="menu-row" data-go="screen-delete"><span class="mi"><i class="ico i-delete" aria-hidden="true"></i></span>मेरा अकाउंट डिलीट करें<span class="st-pill amber hidden" data-delete-pill>अनुरोध भेजा गया</span><span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE (XD: Profile) ============ -->
+  <!-- ============ NOTIFICATIONS: built from her jobs, applications, payments, training and KYC (js/notifications.js) ============ -->
+  <section class="screen page nt-screen" id="screen-notifications">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-dashboard" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>सूचनाएं</h2>
+    </header>
+    <div class="page-scroll" id="notifBody"></div>
+  </section>
+
+  <!-- ============ KYC: version 1 only explains it (js/kyc.js); in-app upload and video KYC come in version 2 ============ -->
+  <section class="screen page about-screen legal-screen" id="screen-kyc">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-dashboard" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>KYC जानकारी</h2>
+    </header>
+    <div class="page-scroll" id="kycBody"></div>
+  </section>
+
+  <section class="screen page profile-screen" id="screen-profile">
+    <header class="page-head clear">
+      <button class="back-btn" data-back="screen-dashboard" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2 class="en">Profile</h2>
+    </header>
+    <div class="page-scroll">
+      <div class="pf-top">
+        <div class="pf-avatar">L</div>
+        <h3 class="pf-name">लक्ष्मी</h3>
+        <button class="pf-stats" data-go="screen-reviews">
+          <span class="ps-item"><span class="ps-ic star"><i class="ico i-star" aria-hidden="true"></i></span><b class="en">4.8</b> रिव्यू</span>
+          <span class="ps-sep"></span>
+          <span class="ps-item"><span class="ps-ic award"><i class="ico i-award" aria-hidden="true"></i></span><b class="en">750</b> पॉइंट्स</span>
+          <span class="chev-r" aria-hidden="true"></span>
+        </button>
+        <div class="pf-status">
+          <h4>ऑनबोर्डिंग स्टेटस</h4>
+          <p>बैकग्राउंड वेरिफिकेशन</p>
+          <div class="pf-bar"><span class="pf-track"><span style="width: 50%"></span></span><b class="en">50%</b></div>
+          <small>3/6 स्टेप्स पूरे हुए</small>
+        </div>
+      </div>
+
+      <div class="pop-banner pf-complete">
+        <img class="pb-img left" src="SP%20App/Images/indian-women-saree-with-notebook-hand.png" alt="">
+        <div class="pb-txt">
+          <h4>अपनी प्रोफाइल पूरी करें</h4>
+          <p>प्रोफाइल पूरी करें और बेहतर काम व अधिक कमाई के अवसर पाएं।</p>
+        </div>
+      </div>
+      <ol class="pf-steps">
+        <li class="done"><b>बेसिक प्रोफाइल</b><span>पूरा हुआ ( Done )</span></li>
+        <li class="done"><b>दस्तावेज़ जमा करें</b><span>पूरा हुआ ( Done )</span></li>
+        <li class="done"><b>प्रोफ़ाइल और इंटरव्यू</b><span>पूरा हुआ ( Done )</span></li>
+        <li class="now"><b>बैकग्राउंड वेरिफिकेशन</b><span>प्रक्रिया में है ( In progress )</span></li>
+        <li><b>स्किल टेस्ट व ट्रेनिंग</b><span>बाकी है ( Pending )</span></li>
+        <li><b>बैंक खाते की जानकारी</b><span>बाकी है ( Pending )</span></li>
+      </ol>
+
+      <h5 class="sec-label">दस्तावेज़ ( Documents )</h5>
+      <div class="doc-list">
+        <div class="doc-row ok">
+          <span class="dr-ic"><i class="ico i-document" aria-hidden="true"></i></span>
+          <span class="dr-txt"><b>आधार कार्ड</b><span class="dr-status"><i class="ico i-check" aria-hidden="true"></i>वेरिफाइड <em class="en">• 09 Jan, 26</em></span></span>
+          <span class="dr-ok"><i class="ico i-check" aria-hidden="true"></i></span>
+        </div>
+        <div class="doc-row ok">
+          <span class="dr-ic"><i class="ico i-document" aria-hidden="true"></i></span>
+          <span class="dr-txt"><b>पैन कार्ड</b><span class="dr-status"><i class="ico i-check" aria-hidden="true"></i>वेरिफाइड <em class="en">• 10 Jan, 26</em></span></span>
+          <span class="dr-ok"><i class="ico i-check" aria-hidden="true"></i></span>
+        </div>
+        <div class="doc-row">
+          <span class="dr-ic"><i class="ico i-document" aria-hidden="true"></i></span>
+          <span class="dr-txt"><b>पुलिस वेरिफिकेशन</b><span class="dr-status"><i class="ico i-clock-outline" aria-hidden="true"></i>अपलोड बाकी है <em class="en">(Optional)</em></span></span>
+          <label class="dr-up"><input type="file" accept="image/*,.pdf" hidden data-doc-upload><i class="ico i-upload" aria-hidden="true"></i>अपलोड</label>
+        </div>
+        <div class="doc-row">
+          <span class="dr-ic"><i class="ico i-document" aria-hidden="true"></i></span>
+          <span class="dr-txt"><b>मेडिकल सर्टिफिकेट</b><span class="dr-status"><i class="ico i-clock-outline" aria-hidden="true"></i>अपलोड बाकी है</span></span>
+          <label class="dr-up"><input type="file" accept="image/*,.pdf" hidden data-doc-upload><i class="ico i-upload" aria-hidden="true"></i>अपलोड</label>
+        </div>
+      </div>
+
+      <h5 class="sec-label">संपर्क जानकारी ( Contact Info )</h5>
+      <div class="card contact-card">
+        <button class="ct-row" data-contact-edit="phone"><span class="ct-ic"><i class="ico i-phone" aria-hidden="true"></i></span><span class="ct-txt"><small>मोबाइल नंबर</small><b class="en" data-contact-phone>+91 9909035673</b></span><span class="ct-edit">बदलें</span><span class="chev-r" aria-hidden="true"></span></button>
+        <button class="ct-row" data-contact-edit="email"><span class="ct-ic"><i class="ico i-email" aria-hidden="true"></i></span><span class="ct-txt"><small>ईमेल आईडी</small><b class="en" id="ctEmail">abc@gmail.com</b></span><span class="ct-edit" id="ctEmailAct">बदलें</span><span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+
+      <section class="faq plain">
+        <h4>अक्सर पूछे जाने वाले प्रश्न</h4>
+        <div class="faq-item">
+          <button class="faq-q">क्या मैं अपना मोबाइल नंबर बदल सकती हूँ?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">हाँ। ऊपर संपर्क जानकारी में मोबाइल नंबर पर टैप करें, नया नंबर डालें और उस पर आए OTP से पुष्टि करें। पुष्टि होते ही नंबर पूरे ऐप में बदल जाएगा।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">ऑनबोर्डिंग पूरी करने के क्या फायदे हैं?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">ऑनबोर्डिंग पूरी होने पर आपकी प्रोफाइल वेरिफाइड हो जाती है और आपको ज़्यादा व बेहतर सैलरी वाली जॉब्स मिलती हैं।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">रिव्यू और पॉइंट्स के क्या फायदे हैं?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">अच्छे रिव्यू और ज़्यादा पॉइंट्स से आपको हाई-सैलरी वाली जॉब्स में प्राथमिकता मिलती है।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">डॉक्यूमेंट कैसे वेरिफाई होते हैं?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">आपके अपलोड किए गए दस्तावेज़ हमारी टीम 2–3 कामकाजी दिनों में जाँचती है। वेरिफाई होते ही यहाँ हरा निशान दिखेगा।</div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ REVIEW & POINTS (XD: Review & Points) ============ -->
+  <section class="screen page" id="screen-reviews">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-profile" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>रिव्यू और पॉइंट्स</h2>
+    </header>
+    <div class="page-scroll">
+      <div class="seg-tabs" role="tablist">
+        <button class="on" role="tab" aria-selected="true" data-tab="rvClients">क्लाइंट रिव्यू</button>
+        <button role="tab" aria-selected="false" data-tab="rvPoints">पॉइंट्स हिस्ट्री</button>
+      </div>
+      <div class="tab-pane" id="rvClients">
+        <article class="review-card">
+          <div class="rv-head"><div><b>नेहा शर्मा</b><span>15 मार्च 2026</span></div><span class="rv-rate"><i class="ico i-star" aria-hidden="true"></i>4.8</span></div>
+          <p>“लक्ष्मी जी ने हमारे बच्चे की बहुत अच्छे से देखभाल की। वह बहुत ही समझदार और समय की पाबंद हैं।”</p>
+        </article>
+        <article class="review-card">
+          <div class="rv-head"><div><b>अंजलि वर्मा</b><span>02 फरवरी 2026</span></div><span class="rv-rate"><i class="ico i-star" aria-hidden="true"></i>4.5</span></div>
+          <p>“नवजात शिशु की मालिश और देखभाल में इन्हें बहुत अच्छा अनुभव है। हाईली रिकमेंडेड!”</p>
+        </article>
+        <span class="np"><i>⌄</i>Next phase</span>
+      </div>
+      <div class="tab-pane hidden" id="rvPoints">
+        <div class="info-banner"><i class="ico i-earning" aria-hidden="true"></i><p><b>MomKidCare Points:</b> ज़्यादा पॉइंट्स कमाने से आपको हाई-सैलरी वाली जॉब्स में प्राथमिकता मिलती है।</p></div>
+        <span class="np"><i>⌄</i>Next phase</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS (XD: Settings) ============ -->
+  <section class="screen page settings-screen" id="screen-settings">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>सेटिंग्स</h2>
+    </header>
+    <div class="page-scroll">
+      <h5 class="sec-label en">Notification Preference</h5>
+      <div class="card pref-card">
+        <div class="pref-row">
+          <div><b class="en">SMS Preference</b><p>बेहतर जॉब के लिए नोटिफिकेशन ऑन करें</p></div>
+          <label class="switch"><input type="checkbox" data-pref="sms" data-pref-label="SMS नोटिफिकेशन" aria-label="SMS Preference"><span></span></label>
+        </div>
+        <div class="pref-row">
+          <div><b class="en">Whatsapp preference</b><p>व्हाट्सऐप पर जॉब अपडेट पाने के लिए नोटिफिकेशन चालू करें</p></div>
+          <label class="switch"><input type="checkbox" data-pref="whatsapp" data-pref-label="व्हाट्सऐप नोटिफिकेशन" checked aria-label="Whatsapp preference"><span></span></label>
+        </div>
+      </div>
+
+      <!-- which updates she hears about; "नई नौकरियां" also switches off the app's own new-job alert (js/jobs.js) -->
+      <h5 class="sec-label en">Alert Types</h5>
+      <div class="card pref-card alert-card">
+        <div class="pref-row">
+          <span class="pr-ic blue"><i class="ico i-briefcase-fill" aria-hidden="true"></i></span>
+          <div><b>नई नौकरियां</b><p>आपके इलाके में नई नौकरी आते ही सूचना</p></div>
+          <label class="switch"><input type="checkbox" data-pref="jobs" data-pref-label="नई नौकरियों के अलर्ट" checked aria-label="नई नौकरियां"><span></span></label>
+        </div>
+        <div class="pref-row">
+          <span class="pr-ic violet"><i class="ico i-documents" aria-hidden="true"></i></span>
+          <div><b>आवेदन और इंटरव्यू</b><p>आवेदन की स्थिति बदलने पर और इंटरव्यू से पहले याद दिलाना</p></div>
+          <label class="switch"><input type="checkbox" data-pref="applications" data-pref-label="आवेदन और इंटरव्यू के अपडेट" checked aria-label="आवेदन और इंटरव्यू"><span></span></label>
+        </div>
+        <div class="pref-row">
+          <span class="pr-ic green"><i class="ico i-wallet" aria-hidden="true"></i></span>
+          <div><b>भुगतान और कमाई</b><p>सैलरी जमा होने और भुगतान से जुड़े अपडेट</p></div>
+          <label class="switch"><input type="checkbox" data-pref="payments" data-pref-label="भुगतान के अपडेट" checked aria-label="भुगतान और कमाई"><span></span></label>
+        </div>
+        <div class="pref-row">
+          <span class="pr-ic amber"><i class="ico i-play" aria-hidden="true"></i></span>
+          <div><b>ट्रेनिंग और कोर्स</b><p>अधूरे कोर्स और नए प्रमाणपत्र की याद</p></div>
+          <label class="switch"><input type="checkbox" data-pref="training" data-pref-label="ट्रेनिंग रिमाइंडर" checked aria-label="ट्रेनिंग और कोर्स"><span></span></label>
+        </div>
+      </div>
+
+      <div class="help-pop">
+        <h5>क्या आपको मदद चाहिए?</h5>
+        <div class="hp-card">
+          <p>हमारे जॉब सलाहकार आपकी मदद करने के लिए तैयार हैं।</p>
+          <div class="help-btns">
+            <button class="btn yellow xs" data-soon><i class="ico i-chat" aria-hidden="true"></i>चैट करें</button>
+            <button class="btn dark xs" data-soon><i class="ico i-phone" aria-hidden="true"></i>कॉल करें</button>
+          </div>
+          <img class="hp-img" src="SP%20App/Images/woman-wearing-headset-with-smile-her-face.png" alt="सपोर्ट">
+        </div>
+      </div>
+
+      <!-- the Service Provider Agreement she accepted at onboarding; its terms: js/terms-data.js -->
+      <h5 class="sec-label en">My Agreement</h5>
+      <div class="card agr-card">
+        <div class="agr-top">
+          <span class="agr-ic"><i class="ico i-document" aria-hidden="true"></i></span>
+          <span class="agr-txt"><b>सेवा प्रदाता अनुबंध</b><small class="en">Service Provider Agreement</small></span>
+          <span class="st-pill green"><i class="ico i-check" aria-hidden="true"></i>हस्ताक्षरित</span>
+        </div>
+        <dl class="agr-facts">
+          <div><dt>मॉडल</dt><dd>नैनी मॉडल (परिशिष्ट A)</dd></div>
+          <div><dt>हस्ताक्षर</dt><dd>डिजिटल <span class="en">(Zoho Sign)</span></dd></div>
+        </dl>
+        <p class="agr-note">ऑनबोर्डिंग के समय आपने यह अनुबंध पढ़कर डिजिटल हस्ताक्षर से स्वीकार किया है।</p>
+        <button class="agr-read" data-go="screen-terms">अनुबंध पढ़ें<span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+
+      <h5 class="sec-label en">App Permissions</h5>
+      <div class="card tile-list">
+        <button class="tile-row" data-go="screen-permissions"><span class="ti"><i class="ico i-locate" aria-hidden="true"></i></span><span class="tr-txt">ऐप अनुमतियां<small id="permSummary">लोकेशन, कैमरा, माइक्रोफ़ोन और नोटिफिकेशन</small></span><span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+
+      <h5 class="sec-label en">Legal &amp; About</h5>
+      <div class="card tile-list">
+        <button class="tile-row" data-go="screen-privacy"><span class="ti"><i class="ico i-shield-check" aria-hidden="true"></i></span>प्राइवेसी पॉलिसी<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="tile-row" data-go="screen-terms"><span class="ti"><i class="ico i-documents" aria-hidden="true"></i></span>नियम और शर्तें<span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+
+      <button class="refer-card" data-go="screen-refer">
+        <span class="rc-txt"><b>रेफर करें और बोनस कमाएं</b><span>अपनी सहेली को हमारे साथ काम दिलवाएं और बोनस पाएं।</span></span>
+        <img class="rc-gift" src="assets/gift-blue.svg" alt="">
+        <span class="chev-r" aria-hidden="true"></span>
+      </button>
+
+      <h5 class="sec-label en">My Account</h5>
+      <div class="card tile-list">
+        <button class="tile-row" data-logout><span class="ti"><i class="ico i-logout" aria-hidden="true"></i></span>लॉग आउट<span class="chev-r" aria-hidden="true"></span></button>
+        <button class="tile-row" data-go="screen-delete"><span class="ti"><i class="ico i-delete" aria-hidden="true"></i></span>मेरा अकाउंट डिलीट करें<span class="st-pill amber hidden" data-delete-pill>अनुरोध भेजा गया</span><span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+
+      <!-- the build she is running and a check for a newer one (js/legal.js) -->
+      <h5 class="sec-label en">App Info</h5>
+      <div class="card app-info">
+        <div class="ai-top">
+          <img class="ai-logo" src="assets/mkc-logo.svg" alt="MomKidCare">
+          <span class="ai-txt"><b>MomKidCare नैनी ऐप</b><small>वर्ज़न <span class="en" id="appVersion">1.0.0</span> · बिल्ड <span class="en" id="appBuild">…</span></small></span>
+        </div>
+        <p class="ai-status" id="updateStatus" role="status" aria-live="polite"><i class="ico i-clock-outline" aria-hidden="true"></i><span>अभी अपडेट की जांच नहीं की गई</span></p>
+        <button class="btn ai-btn" id="btnCheckUpdate"><i class="ico i-download" aria-hidden="true"></i><span>अपडेट जांचें</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APP PERMISSIONS: live status of each permission and a way to give it (js/legal.js) ============ -->
+  <section class="screen page about-screen legal-screen" id="screen-permissions">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-settings" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>ऐप अनुमतियां</h2>
+    </header>
+    <div class="page-scroll" id="permBody"></div>
+  </section>
+
+  <!-- ============ PRIVACY POLICY: from the agreement's data clauses (js/legal.js) ============ -->
+  <section class="screen page about-screen legal-screen" id="screen-privacy">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>प्राइवेसी पॉलिसी</h2>
+    </header>
+    <div class="page-scroll" id="privacyBody"></div>
+  </section>
+
+  <!-- ============ TERMS & CONDITIONS: the Service Provider Agreement (js/terms-data.js, js/legal.js) ============ -->
+  <section class="screen page about-screen legal-screen" id="screen-terms">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>नियम और शर्तें</h2>
+    </header>
+    <div class="page-scroll" id="termsBody"></div>
+  </section>
+
+  <!-- ============ DELETE ACCOUNT: the request (30 days' notice) and then its status (js/legal.js) ============ -->
+  <section class="screen page about-screen legal-screen" id="screen-delete">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>अकाउंट डिलीट करें</h2>
+    </header>
+    <div class="page-scroll" id="deleteBody"></div>
+  </section>
+
+  <!-- ============ ABOUT MKC: about → kind of work → safety & code of conduct (js/about.js) ============ -->
+  <section class="screen page about-screen" id="screen-about">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>MomKidCare के बारे में</h2>
+    </header>
+    <div class="page-scroll" id="aboutHome"></div>
+  </section>
+
+  <section class="screen page about-screen" id="screen-service">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-about" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>सेवा की जानकारी</h2>
+    </header>
+    <div class="page-scroll" id="serviceBody"></div>
+  </section>
+
+  <section class="screen page about-screen" id="screen-conduct">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-about" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>सुरक्षा और आचार संहिता</h2>
+    </header>
+    <div class="page-scroll" id="conductBody"></div>
+  </section>
+
+  <!-- ============ ID CARD (XD: Id-Card, Id-Card – 1) ============ -->
+  <section class="screen page" id="screen-idcard">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-dashboard" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>आईडी कार्ड</h2>
+    </header>
+    <div class="page-scroll">
+      <div class="id-card">
+        <div class="id-banner">
+          <img class="id-bg" src="SP%20App/Images/image.png" alt="">
+          <img class="id-logo" src="assets/mkc-logo-white.svg" alt="MomKidCare">
+        </div>
+        <div class="id-photo" aria-hidden="true"></div>
+        <h3>लक्ष्मी</h3>
+        <p class="id-role">Japa &amp; Nanny</p>
+        <dl class="id-facts">
+          <dt>Age</dt><dd>49</dd>
+          <dt data-id-email>Email</dt><dd data-id-email id="idEmail">Anjughimiraj@gmail.com</dd>
+          <dt>Phone</dt><dd id="idPhone">8989875899</dd>
+          <dt>Service start</dt><dd>28/03/2026</dd>
+          <dt>Address</dt><dd>House no - 19, sit no - 2, sector 35, Noida</dd>
+        </dl>
+        <p class="id-vendor">Vendor Id : MKC/BD/2315</p>
+        <p class="id-web">www.momkidcare.com</p>
+      </div>
+
+      <div class="note warn">
+        <i class="ico i-warning" aria-hidden="true"></i>
+        <div><b class="en">DISCLAIMER</b><p>MomKidCare केवल एक एग्रीगेटर प्लेटफ़ॉर्म है जो क्लाइंट्स और सर्विस प्रोवाइडर्स को जोड़ता है। सर्विस प्रोवाइडर (नैनी/जापा आदि) द्वारा किए गए किसी भी कृत्य, दुर्व्यवहार या नुकसान के लिए वे स्वयं पूरी तरह ज़िम्मेदार होंगे। MomKidCare इसके लिए किसी भी रूप में उत्तरदायी (liable) नहीं है।</p></div>
+      </div>
+
+      <h5 class="sec-label en">Download Digital Id Card</h5>
+      <button class="card row-btn" id="btnIdDownload"><span class="rb-ic"><i class="ico i-idcard" aria-hidden="true"></i></span>डिजिटल आईडी कार्ड<i class="ico i-download rb-end" aria-hidden="true"></i></button>
+
+      <h5 class="sec-label en">Current Client</h5>
+      <div class="card client-card">
+        <h4>नेहा शर्मा (Neha Sharma)</h4>
+        <div class="field-box">
+          <img src="SP%20App/Icons/Signin%20Screens/Location.svg" alt="">
+          <span class="fb-sep"></span>
+          <div class="fb-txt"><small class="en">Enter Address</small><b>Flat - 420, Greenwood Society, Saket</b></div>
+        </div>
+        <div class="field-box">
+          <i class="ico i-call" aria-hidden="true"></i>
+          <span class="fb-sep"></span>
+          <div class="fb-txt"><small class="en">Enter Mobile number</small><b class="en"><span class="cc">🇮🇳 +91 <i class="ico i-chevron-down" aria-hidden="true"></i></span><span class="num">9818848581</span></b></div>
+        </div>
+        <button class="more-toggle en" id="clientMoreBtn" aria-expanded="false">View more details <i class="ico i-chevron-down" aria-hidden="true"></i></button>
+        <div class="client-more hidden" id="clientMore">
+          <div class="cm-row"><small>सर्विस (SERVICE)</small><b>नवजात शिशु की देखभाल</b></div>
+          <div class="cm-grid">
+            <div><small>समय अवधि (PERIOD)</small><b>3 महीने (01 Apr - 30 Jun 2026)</b></div>
+            <div><small>सेशन्स (SESSIONS)</small><b>60 सेशन्स (Sessions)</b></div>
+          </div>
+          <div class="cm-row timing"><small>ड्यूटी का समय (TIMINGS)</small><b><i class="ico i-clock-outline" aria-hidden="true"></i><span class="en">09:00 AM - 11:00 AM</span></b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEDICAL INSURANCE (XD: Medical insurance) ============ -->
+  <section class="screen page" id="screen-insurance">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-dashboard" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>चिकित्सा बीमा</h2>
+    </header>
+    <div class="page-scroll">
+      <div class="ins-hero">
+        <div class="ih-txt">
+          <h4>स्वास्थ्य सुरक्षा (Health Cover)</h4>
+          <p>यह चिकित्सा बीमा आपको अप्रत्याशित मेडिकल खर्चों से सुरक्षित रखता है।</p>
+        </div>
+        <img src="SP%20App/Images/young-woman-doctor-white-coat-with-phonendoscope-happy-with-smile-face-with-hands-crossed-folded-namaste-standing-green-isolated-background.png" alt="">
+      </div>
+      <div class="ins-card">
+        <div class="ic-top"><b class="en">Health Care</b><i class="ico i-shield-check" aria-hidden="true"></i></div>
+        <div class="ic-bottom">
+          <div><b>लक्ष्मी</b><span class="en">Age : 35 &nbsp; Gender : F</span></div>
+          <div class="ic-cover"><b>बीमा कवरेज</b><span class="en">₹2,00,000</span></div>
+        </div>
+      </div>
+      <button class="tc-link" data-sheet-open="insTermsSheet">* बीमा नियम और शर्तें पढ़ें (T&amp;C Apply)</button>
+
+      <!-- the e-card download is switched off for now: the row says it is coming soon -->
+      <h5 class="sec-label en">Health insurance card</h5>
+      <div class="card row-btn soon" aria-disabled="true"><span class="rb-ic"><i class="ico i-health-card" aria-hidden="true"></i></span>अपना बीमा ई-कार्ड<span class="soon-pill"><i class="ico i-clock" aria-hidden="true"></i>जल्द आ रहा है</span></div>
+
+      <h5 class="sec-label">संपर्क और सहायता (SUPPORT)</h5>
+      <div class="note warn">
+        <i class="ico i-warning" aria-hidden="true"></i>
+        <p><b>ध्यान दें:</b> नीचे दिए गए नंबर उस <b>इंश्योरेंस कंपनी</b> के हैं जिनके साथ हमारा टाई-अप है। किसी भी क्लेम या सहायता के लिए उनसे सीधे संपर्क करें।</p>
+      </div>
+      <div class="card support-card">
+        <a class="sp-row" href="tel:+917400422200"><i class="ico i-phone" aria-hidden="true"></i><span class="sp-sep"></span><span class="sp-txt"><b class="en">Customer Helpline</b><span class="en">74004 22200 / (022) 4890 3009</span></span><span class="chev-r" aria-hidden="true"></span></a>
+        <a class="sp-row" href="https://wa.me/917400422200" target="_blank" rel="noopener"><i class="ico i-chat" aria-hidden="true"></i><span class="sp-sep"></span><span class="sp-txt"><b class="en">Whatsapp Support</b><span class="en">+91 74004 22200</span></span><span class="chev-r" aria-hidden="true"></span></a>
+        <a class="sp-row" href="mailto:healthcare@indusindinsurance.com"><i class="ico i-email" aria-hidden="true"></i><span class="sp-sep"></span><span class="sp-txt"><b class="en">Email</b><span class="en">healthcare@indusindinsurance.com</span></span><span class="chev-r" aria-hidden="true"></span></a>
+      </div>
+
+      <h5 class="sec-label">महत्वपूर्ण जानकारी</h5>
+      <div class="card bullet-card">
+        <ul>
+          <li>अस्पताल में भर्ती होने पर तुरंत Health Care को सूचित करना अनिवार्य है।</li>
+          <li>नेटवर्क अस्पताल (Network Hospitals) में कैशलेस सुविधा के लिए अपना हेल्थ कार्ड और फोटो आईडी (Photo ID) डेस्क पर दिखाएं।</li>
+        </ul>
+      </div>
+
+      <section class="faq plain">
+        <h4>अक्सर पूछे जाने वाले प्रश्न</h4>
+        <div class="faq-item">
+          <button class="faq-q">यह बीमा कौन प्रदान करता है?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">यह बीमा हमारी थर्ड-पार्टी पार्टनर इंश्योरेंस कंपनी द्वारा प्रदान किया जाता है। MomKidCare केवल एक सुविधा प्रदाता है।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">मेडिकल क्लेम कैसे करें?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">क्लेम के लिए ऊपर दिए गए हेल्पलाइन या व्हाट्सऐप नंबर पर इंश्योरेंस कंपनी से सीधे संपर्क करें और अपना हेल्थ कार्ड दिखाएं।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">क्या मुझे क्लेम के लिए MomKidCare को कॉल करना चाहिए?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">नहीं, क्लेम से जुड़ी किसी भी प्रक्रिया के लिए सीधे इंश्योरेंस कंपनी के हेल्पलाइन नंबर पर संपर्क करें।</div>
+        </div>
+        <div class="faq-item open">
+          <button class="faq-q">बीमा ई-कार्ड कैसे मिलेगा?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">बीमा ई-कार्ड डाउनलोड करने की सुविधा जल्द आ रही है। तब तक किसी भी सहायता के लिए ऊपर दिए गए हेल्पलाइन नंबर पर इंश्योरेंस कंपनी से संपर्क करें।</div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ MY JOB APPLICATIONS: list → detail with the status timeline (js/applications.js) ============ -->
+  <section class="screen page work-screen apps-screen" id="screen-applications">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>मेरे नौकरी आवेदन</h2>
+    </header>
+    <div class="page-scroll" id="appsHome"></div>
+  </section>
+
+  <section class="screen page work-screen apps-screen" id="screen-application">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-applications" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>आवेदन की जानकारी</h2>
+    </header>
+    <div class="page-scroll" id="appDetail"></div>
+  </section>
+
+  <!-- ============ MY EARNING (XD: My earning): summary → payment details (js/earnings.js) ============ -->
+  <section class="screen page work-screen earn-screen" id="screen-earnings">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>मेरी कमाई</h2>
+    </header>
+    <div class="page-scroll" id="earnHome"></div>
+  </section>
+
+  <section class="screen page work-screen earn-screen" id="screen-payment">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-earnings" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>भुगतान की जानकारी</h2>
+    </header>
+    <div class="page-scroll" id="payDetail"></div>
+  </section>
+
+  <!-- ============ BANK ACCOUNT (XD: Bank-1, Bank-1-1, Bank-2, Bank-3) ============ -->
+  <section class="screen page" id="screen-bank">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>बैंक खाता</h2>
+    </header>
+    <div class="page-scroll">
+      <div class="pop-banner bank-banner">
+        <div class="pb-txt">
+          <h4>सुरक्षित भुगतान</h4>
+          <p>आपको हमारी तरफ से जो भी पेमेंट की जाएगी, वह इसी अकाउंट में की जाएगी।*</p>
+        </div>
+        <img class="pb-img right" src="SP%20App/Images/image-excited-africanamerican-female-model-showing-smartphone-screen-credit-card-standing-ove.png" alt="">
+      </div>
+
+      <div class="hidden" id="bankAccounts">
+        <div class="ba-head">
+          <div><h5>मुख्य बैंक खाता (Primary Account)</h5><p>आपका सभी भुगतान इसी खाते में आएगा।</p></div>
+          <span class="ba-side">
+            <button class="btn-add" id="btnAddBank"><i class="ico i-plus" aria-hidden="true"></i>नया खाता</button>
+            <small id="bankCount"></small>
+          </span>
+        </div>
+        <div id="bankPrimary"></div>
+        <div id="bankOthers"></div>
+      </div>
+
+      <form id="bankForm" novalidate>
+        <div class="bf-head">
+          <span class="bf-ic"><i class="ico i-bank" aria-hidden="true"></i></span>
+          <div><h4 id="bankFormTitle">अपना बैंक खाता जोड़ें</h4><p id="bankFormSub">खाते की जानकारी भरें और चेक या पासबुक की फोटो अपलोड करें।</p></div>
+        </div>
+        <div class="card form-card">
+          <label class="f-row"><i class="ico i-briefcase-fill" aria-hidden="true"></i><span class="f-in"><small>खाते का प्रकार</small>
+            <select name="type" required><option value="" selected disabled hidden>बचत खाता ( Saving )</option><option value="saving">Saving Account</option><option value="current">Current Account</option></select></span>
+            <i class="ico i-chevron-down sel-car" aria-hidden="true"></i></label>
+          <label class="f-row"><i class="ico i-profile" aria-hidden="true"></i><span class="f-in"><small>खाताधारक का नाम</small><input name="holder" placeholder="Luxmi Sharma" autocomplete="name" required></span></label>
+          <label class="f-row"><i class="ico i-card" aria-hidden="true"></i><span class="f-in"><small>खाता संख्या</small><input name="number" inputmode="numeric" placeholder="1234 5678 9012" maxlength="22" required><span class="f-hint" id="numHint"></span></span></label>
+          <label class="f-row"><i class="ico i-calculator" aria-hidden="true"></i><span class="f-in"><small>IFSC कोड</small><input name="ifsc" placeholder="SBIN0001234" maxlength="11" autocapitalize="characters" required><span class="f-hint" id="ifscHint"></span></span></label>
+          <label class="f-row"><i class="ico i-pin" aria-hidden="true"></i><span class="f-in"><small>बैंक का पता (Optional)</small><input name="address" placeholder="सेक्टर 17, चंडीगढ़, पंजाब – 160017"></span></label>
+        </div>
+
+        <h5 class="sec-label">बैंक खाता प्रूफ</h5>
+        <label class="upload-box">
+          <input type="file" accept="image/*,.pdf" id="bankProof" hidden>
+          <span class="ub-ic"><i class="ico i-upload" aria-hidden="true"></i></span>
+          <b>चेक या पासबुक अपलोड करें</b>
+          <span>कैंसल्ड चेक या पासबुक के पहले पेज की साफ फोटो अपलोड करने के लिए टैप करें। (अधिकतम 5MB)</span>
+        </label>
+        <div class="hidden" id="proofWrap">
+          <h5 class="sec-label">अपलोड किए गए दस्तावेज़</h5>
+          <div class="proof-list" id="proofList"></div>
+        </div>
+        <p class="form-err hidden" id="bankErr"></p>
+        <button class="btn primary save" id="btnBankSave" type="submit" disabled>बैंक डिटेल्स सेव करें</button>
+        <button class="btn link hidden" id="btnBankCancel" type="button">रद्द करें</button>
+      </form>
+
+      <h5 class="sec-label">इस खाते में क्या आता है?</h5>
+      <div class="card bank-uses">
+        <div class="bu-row"><span class="bu-ic"><i class="ico i-wallet" aria-hidden="true"></i></span><span><b>पहले महीने की सैलरी</b><small>हर नई जॉब के पहले महीने की सैलरी MomKidCare इसी खाते में भेजता है।</small></span></div>
+        <div class="bu-row"><span class="bu-ic gift"><img src="assets/gift-blue.svg" alt=""></span><span><b>रेफरल बोनस</b><small>सहेली की जॉब का 1 महीना पूरा होने पर ₹1000 तक का बोनस।</small></span></div>
+        <button class="bu-link" data-go="screen-earnings">मेरी कमाई देखें <span class="chev-r" aria-hidden="true"></span></button>
+      </div>
+      <p class="bank-safe"><i class="ico i-shield-check" aria-hidden="true"></i>आपकी बैंक जानकारी सुरक्षित रखी जाती है और सिर्फ़ आपके भुगतान के लिए इस्तेमाल होती है। खाता संख्या स्क्रीन पर छिपी रहती है।</p>
+
+      <section class="faq plain">
+        <h4>अक्सर पूछे जाने वाले प्रश्न</h4>
+        <div class="faq-item">
+          <button class="faq-q">मुख्य खाता क्या होता है?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">MomKidCare से मिलने वाला हर भुगतान, यानी पहले महीने की सैलरी और रेफरल बोनस, आपके मुख्य खाते में आता है। आप कभी भी दूसरे खाते को मुख्य खाता बना सकती हैं।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">मैं कितने बैंक खाते जोड़ सकती हूँ?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">आप ज़्यादा से ज़्यादा 2 बैंक खाते जोड़ सकती हैं। इनमें से एक आपका मुख्य खाता होगा।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">चेक या पासबुक की फोटो क्यों ज़रूरी है?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">कैंसल्ड चेक या पासबुक के पहले पेज से हमारी टीम आपके खाते की जांच करती है, ताकि आपका पैसा सही खाते में जाए। जांच पूरी होने पर खाते पर "वेरिफाइड" दिखेगा।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">IFSC कोड कहाँ मिलेगा?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">IFSC कोड आपकी पासबुक के पहले पेज या चेक पर छपा होता है। यह 11 अक्षरों का होता है, जैसे SBIN0001234। सही कोड लिखते ही ऊपर आपके बैंक का नाम दिखेगा।</div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ REFER & EARN (XD: Refer-1 … Refer-4) ============ -->
+  <section class="screen page" id="screen-refer">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-menu" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>रेफर करें और कमाएं</h2>
+    </header>
+    <div class="page-scroll">
+      <div class="refer-hero">
+        <img class="rh-gift" src="SP%20App/Icons/Homescreen/GIft%20pop.svg" alt="">
+        <h3>हर रेफरल (प्रति व्यक्ति) पर<br>₹1000 तक बोनस!*</h3>
+        <p>अपनी सहेलियों को MomKidCare से जोड़ें। उनके पहली जॉब शुरू करते ही बोनस सीधे आपके बैंक खाते में।</p>
+        <button class="tc-link" data-sheet-open="referTermsSheet">* नियम और शर्तें लागू (T&amp;C Apply)</button>
+        <button class="btn green" data-sheet-open="referSheet"><i class="ico i-share" aria-hidden="true"></i>अपनी सहेली के साथ शेयर करें</button>
+      </div>
+
+      <div class="card how-card">
+        <h4>यह कैसे काम करता है?</h4>
+        <ol>
+          <li><b>सहेली का नंबर दें</b><span>ऊपर दिए गए बटन पर क्लिक करके अपनी सहेली का नाम और नंबर भरें।</span></li>
+          <li><b>सहेली को जॉब मिलेगी</b><span>हमारी टीम आपकी सहेली से संपर्क करेगी और उन्हें अच्छी जॉब दिलाएगी।</span></li>
+          <li><b>₹1000 तक का बोनस पाएं</b><span>जैसे ही सहेली जॉब शुरू करेगी, बोनस सीधे आपके बैंक खाते में आ जाएगा।</span></li>
+        </ol>
+      </div>
+
+      <section class="faq plain">
+        <h4>अक्सर पूछे जाने वाले प्रश्न</h4>
+        <div class="faq-item open">
+          <button class="faq-q">आपको बोनस कब प्राप्त होगा?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">जैसे ही आपकी सहेली MomKidCare के साथ अपनी पहली जॉब शुरू कर देगी, बोनस आपके खाते में ट्रांसफर कर दिया जाएगा।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">क्या मैं एक से ज़्यादा सहेलियों को रेफर कर सकती हूँ?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">हाँ, आप जितनी चाहें उतनी सहेलियों को रेफर कर सकती हैं। हर सफल रेफरल पर आपको अलग से बोनस मिलेगा।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">क्या रेफर करने पर मेरी सहेलियों को भी फायदा होगा?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">हाँ, आपकी सहेली को वेरिफाइड और सुरक्षित जॉब्स मिलेंगी, और हमारी टीम उन्हें जल्दी काम दिलाने में मदद करेगी।</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">मुझे बोनस का पैसा कहाँ प्राप्त होगा?<i class="ico i-chevron-down fc" aria-hidden="true"></i></button>
+          <div class="faq-a">बोनस सीधे आपके मुख्य बैंक खाते में आएगा, जिसे आप ‘बैंक खाता’ में जोड़ और बदल सकती हैं।</div>
+        </div>
+      </section>
+
+      <div class="hist-head">
+        <h5>मेरे रेफ़रल (HISTORY)</h5>
+        <span class="hist-chip">कुल रेफरल: <b id="referCount">6</b></span>
+      </div>
+      <div class="ref-list" id="referList"></div>
+      <button class="more-toggle en" id="referMoreBtn" aria-expanded="false">View more <i class="ico i-chevron-down" aria-hidden="true"></i></button>
+    </div>
+  </section>
+
+  <!-- ============ COURSES: stage-wise training (js/courses.js) ============ -->
+  <section class="screen page crs-screen" id="screen-courses">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-dashboard" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>कोर्स</h2>
+    </header>
+    <div class="page-scroll" id="coursesHome"></div>
+  </section>
+
+  <section class="screen page crs-screen" id="screen-course">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-courses" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>कोर्स विवरण</h2>
+    </header>
+    <div class="page-scroll" id="courseDetail"></div>
+  </section>
+
+  <section class="screen page crs-screen" id="screen-lesson">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-course" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2 id="lessonHead">वीडियो</h2>
+    </header>
+    <div class="page-scroll">
+      <div class="player" id="player">
+        <video id="lessonVideo" playsinline preload="metadata"></video>
+        <button class="pl-big" id="plBig" aria-label="वीडियो चलाएं"><i class="ico i-play-solid" aria-hidden="true"></i></button>
+        <div class="pl-done hidden" id="plDone">
+          <span class="pd-ok"><i class="ico i-check" aria-hidden="true"></i></span>
+          <b>वीडियो पूरा हुआ!</b>
+          <div class="pd-btns">
+            <button class="pd-btn ghost" id="plReplay"><i class="ico i-replay" aria-hidden="true"></i>फिर से देखें</button>
+            <button class="pd-btn" id="plNext"></button>
+          </div>
+        </div>
+        <div class="pl-bar">
+          <button class="pl-btn" id="plPlay" aria-label="चलाएं"><i class="ico i-play-solid" aria-hidden="true"></i></button>
+          <span class="pl-time en" id="plTime">0:00 / 0:00</span>
+          <input class="pl-seek" id="plSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="वीडियो की जगह">
+          <button class="pl-speed en" id="plSpeed" aria-label="चलाने की रफ़्तार">1x</button>
+          <button class="pl-btn" id="plFull" aria-label="फ़ुल स्क्रीन"><i class="ico i-expand" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div id="lessonInfo"></div>
+    </div>
+  </section>
+
+  <section class="screen page crs-screen" id="screen-test">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-course" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>स्टेज टेस्ट</h2>
+    </header>
+    <div class="page-scroll" id="testBody"></div>
+  </section>
+
+  <section class="screen page crs-screen" id="screen-certificate">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-courses" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>प्रमाणपत्र</h2>
+    </header>
+    <div class="page-scroll" id="certBody"></div>
+  </section>
+
+  <section class="screen page crs-screen" id="screen-certificates">
+    <header class="page-head">
+      <button class="back-btn" data-back="screen-courses" aria-label="वापस"><i class="ico i-chevron-down" aria-hidden="true"></i></button>
+      <h2>मेरे प्रमाणपत्र</h2>
+    </header>
+    <div class="page-scroll" id="certList"></div>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div class="verify-overlay hidden" id="verifyOverlay">
+    <div class="verify-card">
+      <div class="spinner"></div>
+      <p>आपका नंबर वेरिफाई किया जा रहा है...</p>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+  <div class="sheet" id="applySheet">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close>✕</button>
+    <p class="sheet-eyebrow">आवेदन की गई नौकरी</p>
+    <h3 class="sheet-title" id="sheetTitle">जापा (Japa)</h3>
+    <p class="sheet-note">( आवेदन करने के लिए कृपया नीचे दी गई जानकारी भरें )</p>
+    <div class="sheet-card">
+      <div id="sheetQuestions"></div>
+      <button class="btn" id="btnSubmitApply">आवेदन जमा करें</button>
+    </div>
+  </div>
+
+  <div class="sheet success-sheet" id="successSheet">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close>✕</button>
+    <div class="success-icn">
+      <svg width="34" height="34" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#2E9E68" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3>आवेदन सफल!</h3>
+    <p id="successMsg">आपने बेबीसिटर के लिए सफलतापूर्वक आवेदन कर दिया है। हमारी टीम आपकी प्रोफाइल का रिव्यू करेगी और जल्द ही आपसे संपर्क करेगी।</p>
+    <button class="btn blue" id="btnBackDash">डैशबोर्ड पर लौटें</button>
+    <button class="btn link see-app" id="btnSeeApp" data-app="">आवेदन की स्थिति देखें</button>
+  </div>
+
+  <!-- job details, laid out like the XD apply sheets (Homescreen final 4–7) -->
+  <div class="sheet job-sheet" id="jobSheet">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    <p class="sheet-eyebrow" id="jobSheetEyebrow">नौकरी की जानकारी</p>
+    <h3 class="sheet-title" id="jobSheetTitle"></h3>
+    <p class="sheet-note" id="jobSheetNote"></p>
+    <div class="sheet-card jd-card">
+      <div class="jd-sal"><span>महीने की सैलरी</span><b id="jobSheetPay"></b></div>
+      <dl class="jd-grid" id="jobSheetFacts"></dl>
+      <p class="jd-closed hidden" id="jobSheetClosed">यह नौकरी अब उपलब्ध नहीं है।</p>
+      <button class="btn" id="btnApplyJob">आवेदन करें</button>
+    </div>
+  </div>
+
+  <!-- T&C sheets (XD: Medical insurance – 1, Refer-2) -->
+  <div class="sheet terms-sheet" id="insTermsSheet">
+    <div class="ts-head">
+      <h3>नियम और शर्तें</h3>
+      <p class="en">Insurance T&amp;C</p>
+      <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    </div>
+    <div class="ts-body">
+      <ul class="ts-list">
+        <li>यह चिकित्सा बीमा (Health Insurance) MomKidCare द्वारा नहीं, बल्कि हमारी थर्ड-पार्टी पार्टनर इंश्योरेंस कंपनी द्वारा प्रदान किया जाता है।</li>
+        <li>MomKidCare केवल एक सुविधा प्रदाता (Facilitator) है। किसी भी क्लेम की मंज़ूरी, भुगतान या अस्वीकृति का पूरा अधिकार और ज़िम्मेदारी केवल इंश्योरेंस कंपनी के पास है।</li>
+        <li>अस्पताल में भर्ती होने पर या क्लेम से जुड़ी किसी भी प्रक्रिया के लिए आपको सीधे इंश्योरेंस कंपनी के हेल्पलाइन नंबर पर संपर्क करना होगा, MomKidCare पर नहीं।</li>
+        <li>बीमा कवर, कैशलेस नेटवर्क अस्पताल और अन्य लाभ इंश्योरेंस कंपनी की पॉलिसी के नियमों और शर्तों के अधीन हैं।</li>
+        <li>इस बीमा सुविधा का लाभ उठाने के लिए आपका MomKidCare के साथ सक्रिय (Active) रूप से काम करते रहना आवश्यक है।</li>
+        <li>दस्तावेज़ों में किसी भी तरह की गलत जानकारी पाए जाने पर इंश्योरेंस कंपनी क्लेम रद्द कर सकती है, जिसकी ज़िम्मेदारी MomKidCare की नहीं होगी।</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sheet terms-sheet" id="referTermsSheet">
+    <div class="ts-head">
+      <h3>नियम और शर्तें</h3>
+      <p class="en">Refer &amp; Earn Terms</p>
+      <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    </div>
+    <div class="ts-body">
+      <ul class="ts-list">
+        <li>जिस सहेली को आप रेफर कर रही हैं, वह पहले से MomKidCare पर किसी भी तरह से रजिस्टर्ड नहीं होनी चाहिए।</li>
+        <li>आपकी सहेली द्वारा हमारे साथ कम से कम 1 महीने की जॉब सफलतापूर्वक पूरी करने के बाद ही बोनस आपके खाते में जमा किया जाएगा।</li>
+        <li>MomKidCare केवल उन्हीं उम्मीदवारों को जॉब प्रदान करेगा जो हमारे कार्यक्षेत्र (Business Model) के अनुकूल हों। इसके बाहर के प्रोफाइल पर विचार नहीं किया जाएगा।</li>
+        <li>MomKidCare मुख्य रूप से नैनी (Nanny), जापा (Japa), बेबीसिटर (Baby Sitter), बेबी मेड (Baby Maid), योगा प्रैक्टिशनर, लैक्टेशन कंसल्टेशन आदि जैसी सेवाएं प्रदान करता है।</li>
+        <li>बोनस की राशि इस बात पर निर्भर करेगी कि आपकी सहेली को किस प्रकार की जॉब मिलती है (अधिकतम ₹1000 तक)।</li>
+        <li>यदि रेफर करने वाले या रेफर किए गए व्यक्ति द्वारा किसी भी नियम या कॉन्ट्रैक्ट का उल्लंघन किया जाता है, तो MomKidCare के पास बोनस रद्द (Revoke) करने का पूरा अधिकार सुरक्षित है।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- refer a friend (XD: Refer-3) -->
+  <div class="sheet form-sheet" id="referSheet">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    <h3 class="sheet-title">सहेली को रेफर करें</h3>
+    <p class="sheet-note">( अपनी सहेली की जानकारी नीचे भरें )</p>
+    <form id="referForm" novalidate>
+      <label class="fs-label" for="refName">सहेली का नाम</label>
+      <div class="field-box">
+        <i class="ico i-user-fill" aria-hidden="true"></i>
+        <span class="fb-sep"></span>
+        <input id="refName" autocomplete="off">
+      </div>
+      <label class="fs-label" for="refPhone">सहेली का मोबाइल नंबर</label>
+      <div class="field-box">
+        <i class="ico i-call" aria-hidden="true"></i>
+        <span class="fb-sep"></span>
+        <div class="fb-txt">
+          <small class="en">Enter Mobile number</small>
+          <span class="fb-phone"><span class="cc en">🇮🇳 +91 <i class="ico i-chevron-down" aria-hidden="true"></i></span><input id="refPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="9818848581" autocomplete="off"></span>
+        </div>
+      </div>
+      <p class="form-err hidden" id="refErr"></p>
+      <button class="btn submit" id="btnReferSubmit" type="submit" disabled>सबमिट करें <span class="chev" aria-hidden="true"></span></button>
+    </form>
+  </div>
+
+  <!-- referral sent (XD: Refer-4) -->
+  <div class="sheet success-sheet" id="referSuccessSheet">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    <div class="success-icn">
+      <svg width="34" height="34" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#55B685" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3>रेफरल सफल!</h3>
+    <p>आपकी सहेली को निमंत्रण भेज दिया गया है। जॉइन करने पर आपको बोनस और रिवॉर्ड्स मिलेंगे।</p>
+    <button class="btn blue" data-go="screen-dashboard">डैशबोर्ड पर लौटें</button>
+  </div>
+
+  <!-- log out: asks first, then js/app.js signs her out -->
+  <div class="sheet confirm-sheet" id="logoutSheet" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    <div class="cf-icn blue"><i class="ico i-logout" aria-hidden="true"></i></div>
+    <h3 id="logoutTitle">लॉग आउट करें?</h3>
+    <p>आप जब चाहें अपने मोबाइल नंबर और OTP से दोबारा लॉग इन कर सकती हैं।</p>
+    <ul class="cf-notes">
+      <li><i class="ico i-check" aria-hidden="true"></i>आपके आवेदन, कमाई और कोर्स की प्रगति सुरक्षित रहेगी।</li>
+      <li class="warn"><i class="ico i-warning" aria-hidden="true"></i>लॉग आउट रहने पर नई नौकरियों और इंटरव्यू की सूचनाएं नहीं मिलेंगी।</li>
+    </ul>
+    <button class="btn blue cf-yes" id="btnLogoutYes">हाँ, लॉग आउट करें</button>
+    <button class="cf-no" data-close>रद्द करें</button>
+  </div>
+
+  <!-- delete account: the last check before the request is sent (js/legal.js) -->
+  <div class="sheet confirm-sheet" id="deleteSheet" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    <div class="cf-icn red"><i class="ico i-delete" aria-hidden="true"></i></div>
+    <h3 id="deleteTitle">पक्का अकाउंट डिलीट करें?</h3>
+    <p id="deleteSheetMsg"></p>
+    <button class="btn danger cf-yes" id="btnDeleteYes">हाँ, अनुरोध भेजें</button>
+    <button class="cf-no" data-close>नहीं, रहने दें</button>
+  </div>
+
+  <!-- KYC: what one document is for, what is accepted and how it is checked (js/kyc.js fills it) -->
+  <div class="sheet ky-sheet" id="kycDocSheet" role="dialog" aria-modal="true" aria-labelledby="kycDocTitle">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    <div id="kycDocBody"></div>
+    <button class="btn blue ky-ok" data-close>ठीक है</button>
+  </div>
+
+  <!-- profile → contact info: a new mobile number, confirmed with an OTP sent to it (js/contact.js) -->
+  <div class="sheet ct-sheet" id="phoneSheet" role="dialog" aria-modal="true" aria-labelledby="phoneSheetTitle">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    <div class="ct-step" id="phoneStepNum">
+      <div class="cf-icn blue"><i class="ico i-phone" aria-hidden="true"></i></div>
+      <h3 id="phoneSheetTitle">मोबाइल नंबर बदलें</h3>
+      <p class="ct-sub">अभी का नंबर: <b class="en" data-contact-phone>+91 9909035673</b></p>
+      <label class="ct-field"><span class="ct-cc en">+91</span><input id="newPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="नया मोबाइल नंबर" autocomplete="tel" aria-label="नया मोबाइल नंबर"></label>
+      <p class="ct-err" id="newPhoneErr"></p>
+      <ul class="cf-notes">
+        <li><i class="ico i-info" aria-hidden="true"></i>नए नंबर पर OTP भेजा जाएगा। पुष्टि के बाद लॉग इन भी इसी नंबर से होगा।</li>
+      </ul>
+      <button class="btn blue ct-btn" id="btnPhoneOtp" disabled>OTP भेजें</button>
+    </div>
+    <div class="ct-step hidden" id="phoneStepOtp">
+      <div class="cf-icn blue"><i class="ico i-shield" aria-hidden="true"></i></div>
+      <h3>OTP सत्यापन</h3>
+      <p class="ct-sub" id="phoneOtpTo"></p>
+      <div class="ct-otp" id="phoneOtpRow"><input class="ct-otp-box" type="tel" inputmode="numeric" maxlength="1" aria-label="OTP अंक 1"><input class="ct-otp-box" type="tel" inputmode="numeric" maxlength="1" aria-label="OTP अंक 2"><input class="ct-otp-box" type="tel" inputmode="numeric" maxlength="1" aria-label="OTP अंक 3"><input class="ct-otp-box" type="tel" inputmode="numeric" maxlength="1" aria-label="OTP अंक 4"><input class="ct-otp-box" type="tel" inputmode="numeric" maxlength="1" aria-label="OTP अंक 5"><input class="ct-otp-box" type="tel" inputmode="numeric" maxlength="1" aria-label="OTP अंक 6"></div>
+      <p class="ct-err" id="phoneOtpErr"></p>
+      <p class="ct-timer"><span id="phoneOtpTimer"></span><button type="button" class="ct-link hidden" id="phoneOtpResend">OTP दोबारा भेजें</button></p>
+      <button class="btn blue ct-btn" id="btnPhoneVerify">पुष्टि करें</button>
+      <button class="cf-no" id="phoneBack">नंबर बदलें</button>
+    </div>
+  </div>
+
+  <!-- profile → contact info: her email address (js/contact.js) -->
+  <div class="sheet confirm-sheet ct-sheet" id="emailSheet" role="dialog" aria-modal="true" aria-labelledby="emailSheetTitle">
+    <div class="handle"></div>
+    <button class="sheet-x" data-close aria-label="बंद करें">✕</button>
+    <div class="cf-icn blue"><i class="ico i-email" aria-hidden="true"></i></div>
+    <h3 id="emailSheetTitle">ईमेल आईडी</h3>
+    <p>ज़रूरी जानकारी के लिए MomKidCare आपसे इस ईमेल पर संपर्क कर सकता है।</p>
+    <label class="ct-field"><i class="ico i-email" aria-hidden="true"></i><input id="emailInput" type="email" inputmode="email" placeholder="example@gmail.com" autocomplete="email" aria-label="ईमेल आईडी"></label>
+    <p class="ct-err" id="emailErr"></p>
+    <button class="btn blue cf-yes" id="btnEmailSave" disabled>सेव करें</button>
+    <button class="cf-no" data-close>रद्द करें</button>
+  </div>
+
+  <div class="job-alert" id="jobAlert" role="status" aria-live="polite">
+    <span class="ja-icn"><i class="ico i-briefcase-fill" aria-hidden="true"></i></span>
+    <span class="ja-txt"><b>नई नौकरी आई है!</b><span id="jobAlertText"></span></span>
+    <button class="ja-btn" id="jobAlertBtn">देखें</button>
+  </div>
+
+  <div class="toast" id="toast">जल्द आ रहा है</div>
+</div>
+
+<!-- ============ SCREEN ARROWS (also ← / → keys) ============ -->
+<button class="screen-nav prev" id="navPrev" type="button" title="Previous screen (←)" aria-label="Previous screen">
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button class="screen-nav next" id="navNext" type="button" title="Next screen (→)" aria-label="Next screen">
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="js/app.js"></script>
+<script src="js/applications.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/courses-data.js"></script>
+<script src="js/course-media.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/earnings.js"></script>
+<script src="js/about.js"></script>
+<script src="js/terms-data.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/kyc.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/idcard.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/actions.js"></script>
+</body>
+</html>

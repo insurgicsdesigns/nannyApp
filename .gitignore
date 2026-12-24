@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+
+# Dependencies & builds
+node_modules/
+dist/
+build/
+
+# Env / secrets
+.env
+.env.*
+
+# Separate repo (insurgicsdesigns/Demand---Supply)
+Demand & Supply/
